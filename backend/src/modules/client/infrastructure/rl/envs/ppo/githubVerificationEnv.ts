@@ -124,7 +124,7 @@ export class GitHubVerificationEnv {
   }
 
   /**
-   * PHƯƠNG THỨC RESET (Khởi tạo phiên kiểm chứng mới):
+   * PHƯƠNG THỨC INIT (Khởi tạo phiên kiểm chứng mới):
    * Áp dụng kỹ thuật Ngẫu nhiên hóa miền (Domain Randomization) để tạo ra các dạng hồ sơ khác nhau:
    * - standard_pinned: Hồ sơ chuẩn có Pinned Repos và Bio
    * - no_pinned: Không có Pinned repos, bắt buộc phải biết chuyển sang tab Repositories
@@ -135,7 +135,7 @@ export class GitHubVerificationEnv {
    * @param customProfile Đối tượng hồ sơ tùy chỉnh (nếu muốn nạp dữ liệu thật)
    * @returns Vector trạng thái 12 chiều ban đầu s_0
    */
-  public reset(
+  public init(
     archetype?: ProfileArchetype,
     customProfile?: Partial<MockGitHubProfile>
   ): number[] {
@@ -194,7 +194,7 @@ export class GitHubVerificationEnv {
         state: this.getState(),
         reward: 0,
         done: true,
-        info: { warning: 'Lượt kiểm chứng đã kết thúc. Hãy gọi reset() để bắt đầu lại.' },
+        info: { warning: 'Lượt kiểm chứng đã kết thúc. Hãy gọi init() để bắt đầu lại.' },
       };
     }
 

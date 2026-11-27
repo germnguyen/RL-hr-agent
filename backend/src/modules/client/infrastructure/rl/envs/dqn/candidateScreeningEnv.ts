@@ -92,7 +92,7 @@ export class CandidateScreeningEnv {
   }
 
   /**
-   * PHƯƠNG THỨC RESET (Khởi tạo đợt tuyển dụng mới):
+   * PHƯƠNG THỨC INIT (Khởi tạo đợt tuyển dụng mới):
    * Đưa môi trường về trạng thái ban đầu của một episode:
    * - Tạo mới danh sách N ứng viên (hoặc nhận pool tùy chỉnh từ DB).
    * - Reset số suất phỏng vấn còn lại về K.
@@ -103,7 +103,7 @@ export class CandidateScreeningEnv {
    * @param budgetK Ngân sách phỏng vấn cho đợt này (mặc định lấy theo config)
    * @returns Vector trạng thái ban đầu s_0 (24 chiều)
    */
-  public reset(
+  public init(
     customPool?: CandidatePoolItem[] | { id?: string; name?: string; score?: number; features?: number[]; rawInfo?: any }[],
     budgetK?: number
   ): number[] {
@@ -181,7 +181,7 @@ export class CandidateScreeningEnv {
         reward: 0,
         done: true,
         info: {
-          warning: 'Đợt tuyển đã kết thúc. Hãy gọi reset() để bắt đầu đợt mới.',
+          warning: 'Đợt tuyển đã kết thúc. Hãy gọi init() để bắt đầu đợt mới.',
           currentIdx: this.currentIdx,
           kRemain: this.kRemain,
           nRemain: this.nRemain,
@@ -280,9 +280,9 @@ export class CandidateScreeningEnv {
     // 1. Đã xem xét hết toàn bộ N hồ sơ trong danh sách (currentIdx >= N), HOẶC
     // 2. Đã tuyển đủ chỉ tiêu phỏng vấn (kRemain == 0) và bật chế độ dừng sớm.
     // ========================================================================
-    const isTerminal =
-      this.currentIdx >= this.candidates.length ||
-      (this.config.terminateOnQuotaFilled && this.kRemain === 0);
+    const isLastCandidate = this.currentIdx >= this.candidates.length;
+    const isQuotaFilled = this.config.terminateOnQuotaFilled && this.kRemain === 0;
+    const isTerminal = isLastCandidate || isQuotaFilled;
 
     let terminalReward = 0;
     if (isTerminal) {
@@ -294,7 +294,7 @@ export class CandidateScreeningEnv {
         const avgScore =
           kChosen > 0
             ? this.acceptedCandidates.reduce((sum, c) => sum + c.score, 0) /
-              kChosen
+            kChosen
             : 0;
 
         if (avgScore >= this.config.terminalBonusMinAvgScore) {
@@ -338,10 +338,10 @@ export class CandidateScreeningEnv {
       avgAcceptedScore:
         this.acceptedCandidates.length > 0
           ? Math.round(
-              (this.acceptedCandidates.reduce((s, c) => s + c.score, 0) /
-                this.acceptedCandidates.length) *
-                10
-            ) / 10
+            (this.acceptedCandidates.reduce((s, c) => s + c.score, 0) /
+              this.acceptedCandidates.length) *
+            10
+          ) / 10
           : 0,
     };
 
@@ -353,7 +353,7 @@ export class CandidateScreeningEnv {
     };
   }
 
-  /**
+  /**s
    * Lấy vector trạng thái quan sát 24 chiều hiện tại s_t
    */
   public getState(): number[] {
@@ -584,14 +584,14 @@ export class CandidateScreeningEnv {
     const avgAcceptedScore =
       this.acceptedCandidates.length > 0
         ? this.acceptedCandidates.reduce((sum, c) => sum + c.score, 0) /
-          (this.acceptedCandidates.length * 100)
+        (this.acceptedCandidates.length * 100)
         : 0;
 
     // s21: Điểm trung bình của các ứng viên đã bị từ chối (Reject) trước đó
     const avgRejectedScore =
       this.rejectedCandidates.length > 0
         ? this.rejectedCandidates.reduce((sum, c) => sum + c.score, 0) /
-          (this.rejectedCandidates.length * 100)
+        (this.rejectedCandidates.length * 100)
         : 0;
 
     // s22: Tỷ lệ chấp nhận hiện tại trong đợt tuyển

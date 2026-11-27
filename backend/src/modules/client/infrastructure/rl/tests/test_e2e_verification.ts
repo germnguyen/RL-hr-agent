@@ -55,7 +55,7 @@ async function runEndToEndVerification() {
   // 3. Kiểm tra suy luận trên TH1
   console.log('\n[E2E 3] Kiểm tra suy luận TH1 (Dữ liệu ảo, K = 5)...');
   const env1 = new CandidateScreeningEnv({ defaultBudgetK: 5, defaultPoolSize: 30, terminateOnQuotaFilled: true });
-  let s1 = env1.reset(synthData, 5);
+  let s1 = env1.init(synthData, 5);
   let done1 = false;
   let step1 = 0;
 
@@ -76,7 +76,7 @@ async function runEndToEndVerification() {
   // 4. Kiểm tra suy luận trên TH2
   console.log('\n[E2E 4] Kiểm tra suy luận TH2 (Dữ liệu thật, K = 5)...');
   const env2 = new CandidateScreeningEnv({ defaultBudgetK: 5, defaultPoolSize: 30, terminateOnQuotaFilled: true });
-  let s2 = env2.reset(realData, 5);
+  let s2 = env2.init(realData, 5);
   let done2 = false;
   let step2 = 0;
 

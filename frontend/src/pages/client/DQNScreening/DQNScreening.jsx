@@ -115,7 +115,7 @@ export default function DQNScreening() {
     try {
       const payload = {
         candidateId: candidate.candidateId,
-        state: candidate.rawInfo?.features || new Array(24).fill(0.5),
+        state: candidate.state || new Array(24).fill(0.5),
         originalAction: candidate.action,
         humanAction: targetAction,
         isAgree,

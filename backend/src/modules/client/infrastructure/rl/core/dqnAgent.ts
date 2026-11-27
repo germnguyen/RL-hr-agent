@@ -175,7 +175,7 @@ export class DQNAgent {
     const history: TrainingMetric[] = [];
 
     for (let ep = 1; ep <= episodes; ep++) {
-      let state = env.reset();
+      let state = env.init();
       let done = false;
       let epReward = 0;
       let epLossSum = 0;

@@ -1,4 +1,5 @@
 import { CandidateAction } from '../envs/dqn/types';
+import { LayerWeights } from './neuralNetwork';
 
 export interface Transition {
   state: number[];
@@ -31,4 +32,63 @@ export interface TrainingMetric {
   acceptedCount: number;
   avgAcceptedScore: number;
   kRemain: number;
+}
+
+export interface PPOAgentConfig {
+  stateDim?: number;
+  actionDim?: number;
+  hiddenDims?: number[];
+  learningRate?: number;
+  criticLearningRate?: number;
+  gamma?: number;
+  gaeLambda?: number;
+  clipEpsilon?: number;
+  valueLossCoef?: number;
+  entropyCoef?: number;
+  ppoEpochs?: number;
+  miniBatchSize?: number;
+  rolloutSteps?: number;
+  maxGradNorm?: number;
+  useActionMasking?: boolean;
+}
+
+export interface PPOTransition {
+  state: number[];
+  action: number;
+  logProb: number;
+  reward: number;
+  value: number;
+  nextState: number[];
+  done: boolean;
+  actionMask: boolean[];
+}
+
+export interface PPOActionOutput {
+  action: number;
+  probs: number[];
+  logProb: number;
+  value: number;
+  entropy: number;
+}
+
+export interface PPOTrainingMetric {
+  episode: number;
+  reward: number;
+  avgReward: number;
+  policyLoss: number;
+  valueLoss: number;
+  totalLoss: number;
+  entropy: number;
+  steps: number;
+  avgSteps: number;
+  success: boolean;
+  completionRate: number;
+}
+
+export interface PPOWeightsPayload {
+  config: Required<PPOAgentConfig>;
+  actorWeights: LayerWeights[];
+  criticWeights: LayerWeights[];
+  trainingHistory?: PPOTrainingMetric[];
+  trainedAt: string;
 }

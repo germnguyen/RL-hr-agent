@@ -84,12 +84,12 @@ function testCandidateScreeningEnv(): void {
   // --------------------------------------------------------------------------
   // PHẦN 1: Kiểm tra Không gian và Khởi tạo ban đầu (reset)
   // --------------------------------------------------------------------------
-  console.log('[Phần 1] Không gian hành động, quan sát và hàm khởi tạo reset()');
+  console.log('[Phần 1] Không gian hành động, quan sát và hàm khởi tạo init()');
   assert(env.action_space.n === 3, 'Không gian hành động là Rời rạc gồm 3 hành động: REJECT(0), ACCEPT(1), HOLD(2)');
   assert(env.observation_space.shape[0] === 24, 'Không gian quan sát là mảng Box(24) đúng 24 chiều');
 
-  const s0 = env.reset();
-  assert(Array.isArray(s0), 'Hàm reset() trả về một mảng số');
+  const s0 = env.init();
+  assert(Array.isArray(s0), 'Hàm init() trả về một mảng số');
   assert(s0.length === 24, 'Vector trạng thái ban đầu có chính xác 24 phần tử');
   assert(s0.every(v => typeof v === 'number' && !Number.isNaN(v)), 'Tất cả 24 phần tử đều là số thực hợp lệ (không chứa NaN)');
 
@@ -170,7 +170,7 @@ function testCandidateScreeningEnv(): void {
     },
   ];
 
-  env.reset(customPool, 2); // Đặt ngân sách phỏng vấn K = 2 suất
+  env.init(customPool, 2); // Đặt ngân sách phỏng vấn K = 2 suất
 
   // Bước 1: ACCEPT ứng viên giỏi (Điểm 90 >= 75)
   // Công thức thưởng: 2.0 + ((90 - 75) / 25) * 1.0 = +2.6
@@ -207,7 +207,7 @@ function testCandidateScreeningEnv(): void {
   // PHẦN 4: Kiểm tra Cơ chế Phạt khi Agent Quyết định Sai lầm
   // --------------------------------------------------------------------------
   console.log('\n[Phần 4] Kiểm tra các mức phạt khi Agent ra quyết định sai lầm');
-  env.reset([
+  env.init([
     { id: 'c_star', name: 'Nhân tài Xuất sắc', score: 92, features: new Array(16).fill(0.92) },
     { id: 'c_weak', name: 'Ứng viên Yếu', score: 45, features: new Array(16).fill(0.4) },
     { id: 'c_extra', name: 'Ứng viên Đệm', score: 70, features: new Array(16).fill(0.7) },
@@ -234,7 +234,7 @@ function testCandidateScreeningEnv(): void {
     const kBudget = 3 + Math.floor(Math.random() * 4);  // Chỉ tiêu từ 3 đến 6 suất
     const syntheticPool = epEnv.generateSyntheticPool(pSize);
 
-    let state = epEnv.reset(syntheticPool, kBudget);
+    let state = epEnv.init(syntheticPool, kBudget);
     let done = false;
     let totalEpReward = 0;
     let steps = 0;

@@ -29,6 +29,7 @@ import JobList from "../pages/client/jobs";
 import JobCandidates from "../pages/client/jobs/JobCandidates";
 import JobDetail from "../pages/client/jobs/Detail";
 import DQNScreening from "../pages/client/DQNScreening/DQNScreening";
+import PPOVerification from "../pages/client/PPOVerification/PPOVerification";
 
 const routes = [
   {
@@ -50,6 +51,8 @@ const routes = [
           { path: "users", element: <UserManagement /> },
           { path: "upload-cv", element: <UploadCV /> },
           { path: "dqn-screening", element: <DQNScreening /> },
+          { path: "ppo-verification", element: <PPOVerification /> },
+          { path: "environment", element: <Navigate to="/dqn-screening" replace /> },
           { path: "candidates/emails", element: <EmailTemplates /> },
           { path: "candidates/emails/:id/detail", element: <EmailDetail /> },
           { path: "candidates/:id", element: <CandidateDetail /> },

@@ -12,6 +12,8 @@ const PAGE_TITLES = [
   { prefix: "/reports", title: "Báo cáo & Thống kê" },
   { prefix: "/recruitment", title: "Quy trình tuyển dụng" },
   { prefix: "/upload-cv", title: "Upload CV" },
+  { prefix: "/dqn-screening", title: "Môi trường DQN" },
+  { prefix: "/ppo-verification", title: "Môi trường PPO" },
   { prefix: "/candidates", title: "Quản lý ứng viên" },
   { prefix: "/jobs", title: "Danh sách công việc" },
 ];

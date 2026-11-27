@@ -41,7 +41,7 @@ function runEvaluation() {
       terminateOnQuotaFilled: true,
     });
 
-    let state = env.reset(pool, budgetK);
+    let state = env.init(pool, budgetK);
     let done = false;
     let stepCount = 0;
     const decisions: any[] = [];

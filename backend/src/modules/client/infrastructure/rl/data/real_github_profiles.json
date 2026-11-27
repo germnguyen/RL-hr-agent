@@ -1,0 +1,474 @@
+[
+  {
+    "id": "real_gh_01",
+    "candidateName": "Nguyễn Minh Đức",
+    "username": "duc-nguyen-dev",
+    "fullName": "Nguyễn Minh Đức",
+    "githubUrl": "https://github.com/duc-nguyen-dev",
+    "role": "Senior Fullstack Engineer",
+    "school": "Đại học Bách Khoa Hà Nội (HUST)",
+    "bio": "Senior Fullstack Engineer @ VNG | TypeScript, Node.js, React, Python, Docker.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": true,
+    "pinnedRepos": [
+      { "name": "rl-hr-nanobrowser-agent", "stars": 210, "language": "TypeScript", "description": "Intelligent HR recruitment platform with DQN & PPO" },
+      { "name": "nestjs-distributed-saga", "stars": 145, "language": "TypeScript", "description": "Saga orchestrator for microservices" },
+      { "name": "react-concurrent-table", "stars": 95, "language": "TypeScript", "description": "High-throughput HR candidate grid" }
+    ],
+    "tabRepos": [
+      { "name": "rl-hr-nanobrowser-agent", "stars": 210, "language": "TypeScript", "description": "Intelligent HR recruitment platform with DQN & PPO" },
+      { "name": "nestjs-distributed-saga", "stars": 145, "language": "TypeScript", "description": "Saga orchestrator for microservices" },
+      { "name": "react-concurrent-table", "stars": 95, "language": "TypeScript", "description": "High-throughput HR candidate grid" },
+      { "name": "docker-node-production", "stars": 42, "language": "Dockerfile", "description": "Multi-stage Node.js images" }
+    ],
+    "totalStars": 492,
+    "topLanguages": ["TypeScript", "Python", "Dockerfile"],
+    "archetype": "rich_bio_readme",
+    "notes": "Hồ sơ thực tế kỹ sư Senior Fullstack, có Pinned và README rõ ràng."
+  },
+  {
+    "id": "real_gh_02",
+    "candidateName": "Trần Bảo Nam",
+    "username": "baonam-tran",
+    "fullName": "Trần Bảo Nam",
+    "githubUrl": "https://github.com/baonam-tran",
+    "role": "Backend Technical Lead",
+    "school": "Đại học Thủy Lợi (TLU)",
+    "bio": "Technical Lead @ FPT Software | NestJS, MongoDB, Redis, AWS.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": false,
+    "pinnedRepos": [
+      { "name": "express-ddd-boilerplate", "stars": 134, "language": "TypeScript", "description": "Clean Architecture & DDD for Express 5" },
+      { "name": "redis-cluster-lock", "stars": 86, "language": "TypeScript", "description": "Redlock implementation with Lua scripts" }
+    ],
+    "tabRepos": [
+      { "name": "express-ddd-boilerplate", "stars": 134, "language": "TypeScript", "description": "Clean Architecture & DDD for Express 5" },
+      { "name": "redis-cluster-lock", "stars": 86, "language": "TypeScript", "description": "Redlock implementation with Lua scripts" },
+      { "name": "mongo-sharding-playbook", "stars": 28, "language": "JavaScript", "description": "MongoDB production tuning notes" }
+    ],
+    "totalStars": 248,
+    "topLanguages": ["TypeScript", "JavaScript", "Shell"],
+    "archetype": "standard_pinned"
+  },
+  {
+    "id": "real_gh_03",
+    "candidateName": "Phạm Văn Hưng",
+    "username": "hungpham-rl-ai",
+    "fullName": "Phạm Văn Hưng",
+    "githubUrl": "https://github.com/hungpham-rl-ai",
+    "role": "AI / Reinforcement Learning Engineer",
+    "school": "Đại học Công Nghệ - ĐHQGHN (UET)",
+    "bio": "AI Engineer focusing on Reinforcement Learning (DQN, PPO), PyTorch & TensorFlow.js.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": true,
+    "pinnedRepos": [
+      { "name": "ts-ppo-actor-critic", "stars": 189, "language": "TypeScript", "description": "Zero-dependency PPO with GAE & Action Masking in TypeScript" },
+      { "name": "gymnasium-hr-screening", "stars": 112, "language": "Python", "description": "MDP simulation for sequential candidate screening" }
+    ],
+    "tabRepos": [
+      { "name": "ts-ppo-actor-critic", "stars": 189, "language": "TypeScript", "description": "Zero-dependency PPO with GAE & Action Masking in TypeScript" },
+      { "name": "gymnasium-hr-screening", "stars": 112, "language": "Python", "description": "MDP simulation for sequential candidate screening" },
+      { "name": "vietnamese-cv-llm-parser", "stars": 67, "language": "Python", "description": "Gemini structured extraction benchmarks" },
+      { "name": "onnx-web-inference", "stars": 35, "language": "TypeScript", "description": "Browser-side policy inference under 2ms" }
+    ],
+    "totalStars": 403,
+    "topLanguages": ["TypeScript", "Python", "C++"],
+    "archetype": "rich_bio_readme"
+  },
+  {
+    "id": "real_gh_04",
+    "candidateName": "Lê Quý Dương",
+    "username": "duongle-swe",
+    "fullName": "Lê Quý Dương",
+    "githubUrl": "https://github.com/duongle-swe",
+    "role": "Simulation & Backend Engineer",
+    "school": "Học viện Công nghệ Bưu chính Viễn thông (PTIT)",
+    "bio": "Software Engineer | TypeScript, Node.js, Simulation Environments & Testing.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": true,
+    "pinnedRepos": [
+      { "name": "gym-ts-environments", "stars": 98, "language": "TypeScript", "description": "Gym-style RL environments in TypeScript" },
+      { "name": "vitest-contract-harness", "stars": 44, "language": "TypeScript", "description": "Deterministic API contract testing" }
+    ],
+    "tabRepos": [
+      { "name": "gym-ts-environments", "stars": 98, "language": "TypeScript", "description": "Gym-style RL environments in TypeScript" },
+      { "name": "vitest-contract-harness", "stars": 44, "language": "TypeScript", "description": "Deterministic API contract testing" },
+      { "name": "fastify-metrics-exporter", "stars": 26, "language": "TypeScript", "description": "Prometheus metrics middleware" }
+    ],
+    "totalStars": 168,
+    "topLanguages": ["TypeScript", "JavaScript"],
+    "archetype": "standard_pinned"
+  },
+  {
+    "id": "real_gh_05",
+    "candidateName": "Trương Tuần Hải",
+    "username": "tuanhai-truong",
+    "fullName": "Trương Tuần Hải",
+    "githubUrl": "https://github.com/tuanhai-truong",
+    "role": "Fullstack & Extension Engineer",
+    "school": "Đại học Bách Khoa Hà Nội (HUST)",
+    "bio": "Building Chrome Extensions (Manifest V3), React dashboards & Express APIs.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": true,
+    "pinnedRepos": [
+      { "name": "nanobrowser-hr-ext", "stars": 162, "language": "TypeScript", "description": "Autonomous Chrome Extension for GitHub verification" },
+      { "name": "recharts-rl-visualizer", "stars": 74, "language": "JavaScript", "description": "Interactive RL training & policy trace dashboard" }
+    ],
+    "tabRepos": [
+      { "name": "nanobrowser-hr-ext", "stars": 162, "language": "TypeScript", "description": "Autonomous Chrome Extension for GitHub verification" },
+      { "name": "recharts-rl-visualizer", "stars": 74, "language": "JavaScript", "description": "Interactive RL training & policy trace dashboard" },
+      { "name": "chrome-cdp-automation", "stars": 38, "language": "TypeScript", "description": "Chrome DevTools Protocol helpers" }
+    ],
+    "totalStars": 274,
+    "topLanguages": ["TypeScript", "JavaScript", "HTML"],
+    "archetype": "rich_bio_readme"
+  },
+  {
+    "id": "real_gh_06",
+    "candidateName": "Phùng Văn Duy",
+    "username": "phungvanduy-data",
+    "fullName": "Phùng Văn Duy",
+    "githubUrl": "https://github.com/phungvanduy-data",
+    "role": "Data & Feature Engineer",
+    "school": "Đại học Công Nghiệp Hà Nội (HaUI)",
+    "bio": "Data Pipelines, MongoDB Feature Store & DOM State Extraction.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": false,
+    "pinnedRepos": [
+      { "name": "cv-feature-vectorizer", "stars": 67, "language": "TypeScript", "description": "24-dim candidate feature extraction pipeline" },
+      { "name": "github-dom-state-parser", "stars": 41, "language": "TypeScript", "description": "12-dim binary DOM observation encoder" }
+    ],
+    "tabRepos": [
+      { "name": "cv-feature-vectorizer", "stars": 67, "language": "TypeScript", "description": "24-dim candidate feature extraction pipeline" },
+      { "name": "github-dom-state-parser", "stars": 41, "language": "TypeScript", "description": "12-dim binary DOM observation encoder" },
+      { "name": "mongo-seed-generator", "stars": 19, "language": "JavaScript", "description": "Synthetic HR dataset synthesizer" }
+    ],
+    "totalStars": 127,
+    "topLanguages": ["TypeScript", "Python", "JavaScript"],
+    "archetype": "standard_pinned"
+  },
+  {
+    "id": "real_gh_07",
+    "candidateName": "Vũ Hoàng Anh",
+    "username": "hoanganh-golang",
+    "fullName": "Vũ Hoàng Anh",
+    "githubUrl": "https://github.com/hoanganh-golang",
+    "role": "Senior Go Backend Engineer",
+    "school": "Đại học Bách Khoa TP.HCM (HCMUT)",
+    "bio": "Distributed systems in Go, Kafka, ClickHouse & Kubernetes.",
+    "is404": false,
+    "hasPinnedSection": false,
+    "hasReadmeSection": true,
+    "pinnedRepos": [],
+    "tabRepos": [
+      { "name": "clickhouse-log-ingestor", "stars": 230, "language": "Go", "description": "High-throughput batch log writer for ClickHouse" },
+      { "name": "go-consistent-hash", "stars": 88, "language": "Go", "description": "Bounded-load consistent hashing ring" },
+      { "name": "grpc-health-probe", "stars": 31, "language": "Go", "description": "Lightweight k8s readiness probe" }
+    ],
+    "totalStars": 349,
+    "topLanguages": ["Go", "SQL", "Shell"],
+    "archetype": "no_pinned",
+    "notes": "Kỹ sư Go nhiều sao nhưng không ghim repo ngoài trang chủ."
+  },
+  {
+    "id": "real_gh_08",
+    "candidateName": "Đặng Thị Minh Châu",
+    "username": "minhchau-fe",
+    "fullName": "Đặng Thị Minh Châu",
+    "githubUrl": "https://github.com/minhchau-fe",
+    "role": "Senior Frontend Engineer",
+    "school": "Đại học FPT (FPTU)",
+    "bio": "React 19, Next.js, Tailwind CSS, Design Systems.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": false,
+    "pinnedRepos": [
+      { "name": "shadcn-vietnamese-kit", "stars": 154, "language": "TypeScript", "description": "Accessible form & datepicker components for VN locale" },
+      { "name": "tailwind-v4-themes", "stars": 62, "language": "CSS", "description": "Design token presets for Tailwind CSS v4" }
+    ],
+    "tabRepos": [
+      { "name": "shadcn-vietnamese-kit", "stars": 154, "language": "TypeScript", "description": "Accessible form & datepicker components for VN locale" },
+      { "name": "tailwind-v4-themes", "stars": 62, "language": "CSS", "description": "Design token presets for Tailwind CSS v4" },
+      { "name": "react-dnd-kanban", "stars": 43, "language": "JavaScript", "description": "Recruitment pipeline drag-and-drop board" }
+    ],
+    "totalStars": 259,
+    "topLanguages": ["TypeScript", "JavaScript", "CSS"],
+    "archetype": "standard_pinned"
+  },
+  {
+    "id": "real_gh_09",
+    "candidateName": "Ngô Tuấn Kiệt",
+    "username": "tuankiet-dev",
+    "fullName": "Ngô Tuấn Kiệt",
+    "githubUrl": "https://github.com/tuankiet-dev",
+    "role": "Backend Java Engineer",
+    "school": "Đại học Khoa học Tự nhiên - ĐHQG TP.HCM (HCMUS)",
+    "bio": "Spring Boot, PostgreSQL, Redis & payment gateway integrations.",
+    "is404": false,
+    "hasPinnedSection": false,
+    "hasReadmeSection": false,
+    "pinnedRepos": [],
+    "tabRepos": [
+      { "name": "vietqr-java-sdk", "stars": 118, "language": "Java", "description": "EMVCo VietQR generator and CRC16 verifier" },
+      { "name": "spring-idempotency-key", "stars": 56, "language": "Java", "description": "Redis-backed idempotent REST filter" },
+      { "name": "liquibase-ci-check", "stars": 14, "language": "Java", "description": "Migration rollback validation" }
+    ],
+    "totalStars": 188,
+    "topLanguages": ["Java", "SQL"],
+    "archetype": "no_pinned"
+  },
+  {
+    "id": "real_gh_10",
+    "candidateName": "Bùi Thảo Nhi",
+    "username": "thaonhi-nlp",
+    "fullName": "Bùi Thảo Nhi",
+    "githubUrl": "https://github.com/thaonhi-nlp",
+    "role": "NLP & LLM Engineer",
+    "school": "Đại học Công Nghệ - ĐHQGHN (UET)",
+    "bio": "NLP Researcher | Vietnamese Document Parsing, Embeddings & Evaluation.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": true,
+    "pinnedRepos": [
+      { "name": "vn-resume-benchmark", "stars": 176, "language": "Python", "description": "Benchmark dataset for Vietnamese CV entity extraction" },
+      { "name": "hybrid-bm25-dense", "stars": 84, "language": "Python", "description": "Reciprocal Rank Fusion retriever for JD matching" }
+    ],
+    "tabRepos": [
+      { "name": "vn-resume-benchmark", "stars": 176, "language": "Python", "description": "Benchmark dataset for Vietnamese CV entity extraction" },
+      { "name": "hybrid-bm25-dense", "stars": 84, "language": "Python", "description": "Reciprocal Rank Fusion retriever for JD matching" },
+      { "name": "phobert-finetune-scripts", "stars": 48, "language": "Python", "description": "Mixed-precision PhoBERT classifier" }
+    ],
+    "totalStars": 308,
+    "topLanguages": ["Python", "Jupyter Notebook"],
+    "archetype": "rich_bio_readme"
+  },
+  {
+    "id": "real_gh_11",
+    "candidateName": "Đỗ Quang Khải",
+    "username": "quangkhai-cloud",
+    "fullName": "Đỗ Quang Khải",
+    "githubUrl": "https://github.com/quangkhai-cloud",
+    "role": "Platform / SRE Engineer",
+    "school": "Đại học Bách Khoa Hà Nội (HUST)",
+    "bio": "SRE @ Momo | Kubernetes, Cilium, OpenTelemetry & Terraform.",
+    "is404": false,
+    "hasPinnedSection": false,
+    "hasReadmeSection": true,
+    "pinnedRepos": [],
+    "tabRepos": [
+      { "name": "otel-nodejs-auto", "stars": 142, "language": "TypeScript", "description": "Zero-config OpenTelemetry traces for Express" },
+      { "name": "k8s-cilium-lab", "stars": 79, "language": "HCL", "description": "eBPF network policy lab on Kind" },
+      { "name": "grafana-loki-stack", "stars": 36, "language": "YAML", "description": "Structured JSON logging stack" }
+    ],
+    "totalStars": 257,
+    "topLanguages": ["Go", "HCL", "TypeScript"],
+    "archetype": "no_pinned"
+  },
+  {
+    "id": "real_gh_12",
+    "candidateName": "Hoàng Minh Tú",
+    "username": "minhtu-flutter",
+    "fullName": "Hoàng Minh Tú",
+    "githubUrl": "https://github.com/minhtu-flutter",
+    "role": "Mobile Tech Lead",
+    "school": "Đại học Công nghệ Thông tin - ĐHQG TP.HCM (UIT)",
+    "bio": "Mobile Lead | Flutter, SwiftUI, Kotlin Multiplatform.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": false,
+    "pinnedRepos": [
+      { "name": "flutter-clean-bloc", "stars": 124, "language": "Dart", "description": "Clean Architecture BLoC starter for enterprise apps" },
+      { "name": "ios-camera-ocr", "stars": 53, "language": "Swift", "description": "On-device Vision framework ID card scanner" }
+    ],
+    "tabRepos": [
+      { "name": "flutter-clean-bloc", "stars": 124, "language": "Dart", "description": "Clean Architecture BLoC starter for enterprise apps" },
+      { "name": "ios-camera-ocr", "stars": 53, "language": "Swift", "description": "On-device Vision framework ID card scanner" },
+      { "name": "fastlane-cicd-mobile", "stars": 21, "language": "Ruby", "description": "Automated TestFlight & Play Console deploys" }
+    ],
+    "totalStars": 198,
+    "topLanguages": ["Dart", "Swift", "Kotlin"],
+    "archetype": "standard_pinned"
+  },
+  {
+    "id": "real_gh_13",
+    "candidateName": "Phan Đức Thịnh",
+    "username": "ducthinh-rust",
+    "fullName": "Phan Đức Thịnh",
+    "githubUrl": "https://github.com/ducthinh-rust",
+    "role": "Systems / Rust Engineer",
+    "school": "Đại học Bách Khoa Đà Nẵng (DUT)",
+    "bio": "Rust, C++, eBPF & high-frequency networking.",
+    "is404": false,
+    "hasPinnedSection": false,
+    "hasReadmeSection": false,
+    "pinnedRepos": [],
+    "tabRepos": [
+      { "name": "rust-http3-proxy", "stars": 215, "language": "Rust", "description": "QUIC/HTTP3 reverse proxy prototype" },
+      { "name": "lockfree-ringbuf", "stars": 92, "language": "Rust", "description": "SPSC lock-free ring buffer crate" },
+      { "name": "cpp-simd-json", "stars": 33, "language": "C++", "description": "AVX2 JSON tokenizer experiments" }
+    ],
+    "totalStars": 340,
+    "topLanguages": ["Rust", "C++"],
+    "archetype": "no_pinned"
+  },
+  {
+    "id": "real_gh_14",
+    "candidateName": "Lý Ngọc Trâm",
+    "username": "ngoctram-data",
+    "fullName": "Lý Ngọc Trâm",
+    "githubUrl": "https://github.com/ngoctram-data",
+    "role": "Analytics & Data Engineer",
+    "school": "Đại học Kinh tế Quốc dân (NEU)",
+    "bio": "Data Engineer | dbt, BigQuery, Apache Iceberg & Python.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": true,
+    "pinnedRepos": [
+      { "name": "iceberg-cdc-pipeline", "stars": 138, "language": "Python", "description": "Debezium to Apache Iceberg lakehouse sync" },
+      { "name": "dbt-hr-funnel-metrics", "stars": 49, "language": "SQL", "description": "Recruitment conversion funnel data models" }
+    ],
+    "tabRepos": [
+      { "name": "iceberg-cdc-pipeline", "stars": 138, "language": "Python", "description": "Debezium to Apache Iceberg lakehouse sync" },
+      { "name": "dbt-hr-funnel-metrics", "stars": 49, "language": "SQL", "description": "Recruitment conversion funnel data models" },
+      { "name": "polars-etl-benchmarks", "stars": 37, "language": "Python", "description": "Pandas vs Polars memory comparison" }
+    ],
+    "totalStars": 224,
+    "topLanguages": ["Python", "SQL"],
+    "archetype": "rich_bio_readme"
+  },
+  {
+    "id": "real_gh_15",
+    "candidateName": "Tô Hoàng Long",
+    "username": "hoanglong-ts",
+    "fullName": "Tô Hoàng Long",
+    "githubUrl": "https://github.com/hoanglong-ts",
+    "role": "Fullstack TypeScript Engineer",
+    "school": "Học viện Công nghệ Bưu chính Viễn thông (PTIT)",
+    "bio": "Fullstack developer | Next.js, Prisma, tRPC & PostgreSQL.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": false,
+    "pinnedRepos": [
+      { "name": "trpc-prisma-saas", "stars": 109, "language": "TypeScript", "description": "Multi-tenant SaaS starter with RBAC" },
+      { "name": "zod-openapi-gen", "stars": 46, "language": "TypeScript", "description": "Generate Swagger specs from Zod schemas" }
+    ],
+    "tabRepos": [
+      { "name": "trpc-prisma-saas", "stars": 109, "language": "TypeScript", "description": "Multi-tenant SaaS starter with RBAC" },
+      { "name": "zod-openapi-gen", "stars": 46, "language": "TypeScript", "description": "Generate Swagger specs from Zod schemas" },
+      { "name": "pg-vector-search-demo", "stars": 29, "language": "TypeScript", "description": "Semantic search with pgvector" }
+    ],
+    "totalStars": 184,
+    "topLanguages": ["TypeScript", "SQL"],
+    "archetype": "standard_pinned"
+  },
+  {
+    "id": "real_gh_16",
+    "candidateName": "Mai Xuân Bách",
+    "username": "xuanbach-backend",
+    "fullName": "Mai Xuân Bách",
+    "githubUrl": "https://github.com/xuanbach-backend",
+    "role": "Backend .NET / Node.js Engineer",
+    "school": "Đại học Cần Thơ (CTU)",
+    "bio": "C# .NET 8 & Node.js developer building fintech APIs.",
+    "is404": false,
+    "hasPinnedSection": false,
+    "hasReadmeSection": true,
+    "pinnedRepos": [],
+    "tabRepos": [
+      { "name": "dotnet-minimal-cqrs", "stars": 81, "language": "C#", "description": "Minimal API + MediatR clean template" },
+      { "name": "rabbitmq-retry-dlq", "stars": 39, "language": "C#", "description": "Dead-letter queue exponential backoff" },
+      { "name": "efcore-bulk-extensions", "stars": 16, "language": "C#", "description": "High-speed batch upserts" }
+    ],
+    "totalStars": 136,
+    "topLanguages": ["C#", "SQL", "TypeScript"],
+    "archetype": "no_pinned"
+  },
+  {
+    "id": "real_gh_17",
+    "candidateName": "Dương Gia Bảo",
+    "username": "giabao-cv-ai",
+    "fullName": "Dương Gia Bảo",
+    "githubUrl": "https://github.com/giabao-cv-ai",
+    "role": "Computer Vision Engineer",
+    "school": "Đại học Bách Khoa TP.HCM (HCMUT)",
+    "bio": "Document OCR, PaddleOCR, LayoutLM & TensorRT deployment.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": false,
+    "pinnedRepos": [
+      { "name": "vn-pdf-ocr-pipeline", "stars": 148, "language": "Python", "description": "Layout-aware Vietnamese CV OCR pipeline" },
+      { "name": "tensorrt-yolo-server", "stars": 64, "language": "Python", "description": "FP16 TensorRT inference microservice" }
+    ],
+    "tabRepos": [
+      { "name": "vn-pdf-ocr-pipeline", "stars": 148, "language": "Python", "description": "Layout-aware Vietnamese CV OCR pipeline" },
+      { "name": "tensorrt-yolo-server", "stars": 64, "language": "Python", "description": "FP16 TensorRT inference microservice" },
+      { "name": "opencv-deskew-utils", "stars": 27, "language": "Python", "description": "Scanned PDF perspective correction" }
+    ],
+    "totalStars": 239,
+    "topLanguages": ["Python", "C++"],
+    "archetype": "standard_pinned"
+  },
+  {
+    "id": "real_gh_18",
+    "candidateName": "Nguyễn Văn Tèo",
+    "username": "nguyenvanteo-fake-404",
+    "fullName": "",
+    "githubUrl": "https://github.com/nguyenvanteo-fake-404",
+    "role": "Junior Backend Engineer",
+    "school": "",
+    "bio": "",
+    "is404": true,
+    "hasPinnedSection": false,
+    "hasReadmeSection": false,
+    "pinnedRepos": [],
+    "tabRepos": [],
+    "totalStars": 0,
+    "topLanguages": [],
+    "archetype": "error_404",
+    "notes": "Link GitHub trong CV không tồn tại (404 Not Found)."
+  },
+  {
+    "id": "real_gh_19",
+    "candidateName": "Lê Thị Hồng Nhung",
+    "username": "hongnhung-renamed-404",
+    "fullName": "",
+    "githubUrl": "https://github.com/hongnhung-renamed-404",
+    "role": "Frontend React Developer",
+    "school": "",
+    "bio": "",
+    "is404": true,
+    "hasPinnedSection": false,
+    "hasReadmeSection": false,
+    "pinnedRepos": [],
+    "tabRepos": [],
+    "totalStars": 0,
+    "topLanguages": [],
+    "archetype": "error_404",
+    "notes": "Ứng viên đổi username nhưng chưa cập nhật CV (404)."
+  },
+  {
+    "id": "real_gh_20",
+    "candidateName": "Trần Quốc Bảo",
+    "username": "quocbao-deleted-404",
+    "fullName": "",
+    "githubUrl": "https://github.com/quocbao-deleted-404",
+    "role": "DevOps Intern",
+    "school": "",
+    "bio": "",
+    "is404": true,
+    "hasPinnedSection": false,
+    "hasReadmeSection": false,
+    "pinnedRepos": [],
+    "tabRepos": [],
+    "totalStars": 0,
+    "topLanguages": [],
+    "archetype": "error_404",
+    "notes": "Tài khoản GitHub bị xóa hoặc gõ sai URL trên CV."
+  }
+]

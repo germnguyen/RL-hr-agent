@@ -112,7 +112,7 @@ export const simulateScreeningHandler = async (req: Request, res: Response): Pro
       terminateOnQuotaFilled: true,
     });
 
-    let state = env.reset(candidatePool, budgetK);
+    let state = env.init(candidatePool, budgetK);
     let done = false;
     let stepCount = 0;
     const evaluatedDecisions: any[] = [];
@@ -142,6 +142,7 @@ export const simulateScreeningHandler = async (req: Request, res: Response): Pro
         score: currentCand.score,
         tier: (currentCand.rawInfo as any)?.tier ?? 'N/A',
         rawInfo: currentCand.rawInfo,
+        state: [...state],
         qValues: qValues.map((v) => Number(v.toFixed(2))),
         action,
         actionLabel,
@@ -232,6 +233,21 @@ export const feedbackHandler = async (req: Request, res: Response): Promise<void
       humanAction,
       Boolean(isAgree)
     );
+
+    const oldQ = result.oldQValues.map((v) => Number(v.toFixed(4)));
+    const newQ = result.newQValues.map((v) => Number(v.toFixed(4)));
+    const deltaQ = newQ.map((v, i) => Number((v - (oldQ[i] ?? 0)).toFixed(4)));
+
+    console.log('[RLHF Feedback]', {
+      candidateId,
+      isAgree: Boolean(isAgree),
+      originalAction: CandidateAction[originalAction] ?? originalAction,
+      humanAction: CandidateAction[humanAction] ?? humanAction,
+      reward: result.reward,
+      oldQValues: { REJECT: oldQ[0], ACCEPT: oldQ[1], HOLD: oldQ[2] },
+      newQValues: { REJECT: newQ[0], ACCEPT: newQ[1], HOLD: newQ[2] },
+      deltaQ: { REJECT: deltaQ[0], ACCEPT: deltaQ[1], HOLD: deltaQ[2] },
+    });
 
     // Lưu lại trọng số cập nhật
     agent.saveWeights(weightsPath);

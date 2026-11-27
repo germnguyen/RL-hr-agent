@@ -73,14 +73,14 @@ function testGitHubVerificationEnv(): void {
   });
 
   // --------------------------------------------------------------------------
-  // PHẦN 1: Kiểm tra Không gian và Hàm khởi tạo reset()
+  // PHẦN 1: Kiểm tra Không gian và Hàm khởi tạo init()
   // --------------------------------------------------------------------------
-  console.log('[Phần 1] Không gian hành động, quan sát và hàm khởi tạo reset()');
+  console.log('[Phần 1] Không gian hành động, quan sát và hàm khởi tạo init()');
   assert(env.action_space.n === 5, 'Không gian hành động là Rời rạc gồm 5 hành động: 0 đến 4');
   assert(env.observation_space.shape[0] === 12, 'Không gian quan sát là vector Box(12) đúng 12 chiều');
 
-  const s0 = env.reset();
-  assert(Array.isArray(s0), 'Hàm reset() trả về một mảng số');
+  const s0 = env.init();
+  assert(Array.isArray(s0), 'Hàm init() trả về một mảng số');
   assert(s0.length === 12, 'Vector trạng thái ban đầu có chính xác 12 chiều');
   assert(s0.every(v => typeof v === 'number' && !Number.isNaN(v)), 'Tất cả 12 phần tử đều là số thực hợp lệ (không chứa NaN)');
 
@@ -96,7 +96,7 @@ function testGitHubVerificationEnv(): void {
   ];
 
   for (const arch of archetypes) {
-    const s = env.reset(arch);
+    const s = env.init(arch);
     const p = env.getProfile();
     const sObj = env.getStateObject();
     assert(p.archetype === arch, `Tạo lập chính xác hồ sơ phân loại '${arch}'`);
@@ -129,7 +129,7 @@ function testGitHubVerificationEnv(): void {
   // PHẦN 3: Kiểm tra Xử lý lỗi 404 và Dừng sớm kịp thời
   // --------------------------------------------------------------------------
   console.log('\n[Phần 3] Phát hiện link 404, dừng duyệt sớm và phạt thao tác sai');
-  env.reset('error_404');
+  env.init('error_404');
   // Khi ở trang 404: Bấm ABORT_ON_404 nhận thưởng +5.0 trừ chi phí bước -0.5 = net +4.5
   const abortRes = env.step(GitHubAction.ABORT_ON_404);
   assertClose(abortRes.reward, 4.5, 0.01, 'ABORT_ON_404 trên trang 404 nhận net +4.5 (+5.0 thưởng - 0.5 chi phí bước)');
@@ -137,7 +137,7 @@ function testGitHubVerificationEnv(): void {
   assert(abortRes.info.actionStatus === 'DỪNG_404_THÀNH_CÔNG', 'Trạng thái ghi nhận DỪNG_404_THÀNH_CÔNG');
 
   // Thao tác sai: Đang ở trang 404 mà bấm EXTRACT_PINNED
-  env.reset('error_404');
+  env.init('error_404');
   const invalidRes = env.step(GitHubAction.EXTRACT_PINNED);
   assertClose(invalidRes.reward, -4.5, 0.01, 'Bấm cào dữ liệu trên trang 404 bị phạt nặng -4.5 (-4.0 phạt - 0.5 chi phí bước)');
   assert(invalidRes.info.actionStatus === 'THAO_TÁC_SAI_TRÊN_404', 'Trạng thái ghi nhận THAO_TÁC_SAI_TRÊN_404');
@@ -146,7 +146,7 @@ function testGitHubVerificationEnv(): void {
   // PHẦN 4: Chuỗi hành động kiểm chứng hoàn chỉnh (Optimal Verification Path)
   // --------------------------------------------------------------------------
   console.log('\n[Phần 4] Chuỗi hành động kiểm chứng tối ưu (Hồ sơ chuẩn)');
-  env.reset('standard_pinned');
+  env.init('standard_pinned');
 
   // Bước 1: Cào Pinned Repositories và Stars
   // Thưởng: +5.0 cào thành công - 0.5 chi phí bước = net +4.5
@@ -168,7 +168,7 @@ function testGitHubVerificationEnv(): void {
   assert(step3.info.actionStatus === 'HOÀN_TẤT_XÁC_THỰC_THÀNH_CÔNG', 'Trạng thái ghi nhận HOÀN_TẤT_XÁC_THỰC_THÀNH_CÔNG');
 
   // Kiểm tra Phạt nộp non (Premature Submit):
-  env.reset('standard_pinned');
+  env.init('standard_pinned');
   // Vừa vào trang đã bấm nộp ngay khi chưa cào được gì: Phạt -5.0 - 0.5 = -5.5
   const prematureRes = env.step(GitHubAction.FINISH_AND_SUBMIT);
   assertClose(prematureRes.reward, -5.5, 0.01, 'Nộp non khi chưa cào đủ thông tin bị phạt -5.5');
@@ -179,7 +179,7 @@ function testGitHubVerificationEnv(): void {
   // --------------------------------------------------------------------------
   console.log('\n[Phần 5] Mô phỏng 15 lượt kiểm chứng với hồ sơ và hành động ngẫu nhiên');
   for (let ep = 1; ep <= 15; ep++) {
-    let s = env.reset();
+    let s = env.init();
     let done = false;
     let steps = 0;
     let totalReward = 0;

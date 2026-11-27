@@ -1,0 +1,484 @@
+[
+  {
+    "id": "synth_gh_01",
+    "candidateName": "Synth Candidate 01",
+    "username": "synth-dev-01",
+    "fullName": "Nguyen Van An",
+    "githubUrl": "https://github.com/synth-dev-01",
+    "role": "Fullstack Engineer",
+    "school": "Hanoi University of Science and Technology (HUST)",
+    "bio": "Fullstack TypeScript & React developer building cloud-native web apps.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": true,
+    "pinnedRepos": [
+      { "name": "nextjs-ecommerce-starter", "stars": 145, "language": "TypeScript", "description": "Server-rendered storefront with Stripe checkout" },
+      { "name": "express-clean-template", "stars": 68, "language": "TypeScript", "description": "Modular Express + MongoDB boilerplate" }
+    ],
+    "tabRepos": [
+      { "name": "nextjs-ecommerce-starter", "stars": 145, "language": "TypeScript", "description": "Server-rendered storefront with Stripe checkout" },
+      { "name": "express-clean-template", "stars": 68, "language": "TypeScript", "description": "Modular Express + MongoDB boilerplate" },
+      { "name": "docker-compose-stacks", "stars": 24, "language": "Shell", "description": "Production compose recipes" }
+    ],
+    "totalStars": 237,
+    "topLanguages": ["TypeScript", "JavaScript", "Shell"],
+    "archetype": "standard_pinned",
+    "notes": "Synthetic standard profile with 2 pinned repositories and README."
+  },
+  {
+    "id": "synth_gh_02",
+    "candidateName": "Synth Candidate 02",
+    "username": "synth-backend-02",
+    "fullName": "Tran Minh Binh",
+    "githubUrl": "https://github.com/synth-backend-02",
+    "role": "Backend Engineer",
+    "school": "VNU University of Engineering and Technology (UET)",
+    "bio": "Backend engineer focused on Go microservices and gRPC.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": false,
+    "pinnedRepos": [
+      { "name": "go-rate-limiter", "stars": 210, "language": "Go", "description": "Distributed Redis token-bucket rate limiter" },
+      { "name": "grpc-gateway-demo", "stars": 52, "language": "Go", "description": "gRPC + REST reverse proxy sample" },
+      { "name": "pg-migration-cli", "stars": 31, "language": "Go", "description": "Lightweight PostgreSQL schema migrator" }
+    ],
+    "tabRepos": [
+      { "name": "go-rate-limiter", "stars": 210, "language": "Go", "description": "Distributed Redis token-bucket rate limiter" },
+      { "name": "grpc-gateway-demo", "stars": 52, "language": "Go", "description": "gRPC + REST reverse proxy sample" },
+      { "name": "pg-migration-cli", "stars": 31, "language": "Go", "description": "Lightweight PostgreSQL schema migrator" },
+      { "name": "k8s-helm-charts", "stars": 19, "language": "YAML", "description": "Reusable Helm charts" }
+    ],
+    "totalStars": 312,
+    "topLanguages": ["Go", "SQL", "YAML"],
+    "archetype": "standard_pinned",
+    "notes": "Synthetic standard profile without README."
+  },
+  {
+    "id": "synth_gh_03",
+    "candidateName": "Synth Candidate 03",
+    "username": "synth-ai-03",
+    "fullName": "Le Hoang Chau",
+    "githubUrl": "https://github.com/synth-ai-03",
+    "role": "AI/ML Engineer",
+    "school": "HCMUT - Ho Chi Minh City University of Technology",
+    "bio": "Machine Learning & Reinforcement Learning researcher. PyTorch & Gymnasium.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": true,
+    "pinnedRepos": [
+      { "name": "ppo-navigation-lab", "stars": 320, "language": "Python", "description": "Clean PPO implementation with GAE and action masking" },
+      { "name": "dqn-atari-benchmark", "stars": 115, "language": "Python", "description": "Double DQN and Dueling DQN experiments" }
+    ],
+    "tabRepos": [
+      { "name": "ppo-navigation-lab", "stars": 320, "language": "Python", "description": "Clean PPO implementation with GAE and action masking" },
+      { "name": "dqn-atari-benchmark", "stars": 115, "language": "Python", "description": "Double DQN and Dueling DQN experiments" },
+      { "name": "fastapi-onnx-serving", "stars": 44, "language": "Python", "description": "Low-latency ONNX model inference API" }
+    ],
+    "totalStars": 479,
+    "topLanguages": ["Python", "C++", "Dockerfile"],
+    "archetype": "standard_pinned",
+    "notes": "Synthetic AI/ML standard pinned profile."
+  },
+  {
+    "id": "synth_gh_04",
+    "candidateName": "Synth Candidate 04",
+    "username": "synth-fe-04",
+    "fullName": "Pham Thu Dung",
+    "githubUrl": "https://github.com/synth-fe-04",
+    "role": "Frontend Engineer",
+    "school": "FPT University",
+    "bio": "UI/UX focused React & Tailwind CSS developer.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": false,
+    "pinnedRepos": [
+      { "name": "tailwind-kanban-board", "stars": 94, "language": "JavaScript", "description": "Accessible drag-and-drop Kanban board" },
+      { "name": "recharts-analytics-kit", "stars": 47, "language": "TypeScript", "description": "Composable dashboard charts" }
+    ],
+    "tabRepos": [
+      { "name": "tailwind-kanban-board", "stars": 94, "language": "JavaScript", "description": "Accessible drag-and-drop Kanban board" },
+      { "name": "recharts-analytics-kit", "stars": 47, "language": "TypeScript", "description": "Composable dashboard charts" },
+      { "name": "vite-react-template", "stars": 12, "language": "JavaScript", "description": "Fast Vite starter" }
+    ],
+    "totalStars": 153,
+    "topLanguages": ["JavaScript", "TypeScript", "CSS"],
+    "archetype": "standard_pinned"
+  },
+  {
+    "id": "synth_gh_05",
+    "candidateName": "Synth Candidate 05",
+    "username": "synth-devops-05",
+    "fullName": "Hoang Gia Huy",
+    "githubUrl": "https://github.com/synth-devops-05",
+    "role": "DevOps Engineer",
+    "school": "Posts and Telecommunications Institute of Technology (PTIT)",
+    "bio": "Terraform, Kubernetes, GitHub Actions automation.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": true,
+    "pinnedRepos": [
+      { "name": "aws-eks-terraform", "stars": 180, "language": "HCL", "description": "Production EKS cluster provisioning modules" },
+      { "name": "prometheus-alert-pack", "stars": 76, "language": "YAML", "description": "Alertmanager rules for Node & MongoDB" }
+    ],
+    "tabRepos": [
+      { "name": "aws-eks-terraform", "stars": 180, "language": "HCL", "description": "Production EKS cluster provisioning modules" },
+      { "name": "prometheus-alert-pack", "stars": 76, "language": "YAML", "description": "Alertmanager rules for Node & MongoDB" },
+      { "name": "ci-cd-pipelines", "stars": 28, "language": "Shell", "description": "Reusable CI workflow scripts" }
+    ],
+    "totalStars": 284,
+    "topLanguages": ["HCL", "Shell", "Python"],
+    "archetype": "standard_pinned"
+  },
+  {
+    "id": "synth_gh_06",
+    "candidateName": "Synth Candidate 06",
+    "username": "synth-mobile-06",
+    "fullName": "Vo Thanh Khang",
+    "githubUrl": "https://github.com/synth-mobile-06",
+    "role": "Mobile Engineer",
+    "school": "University of Information Technology (UIT)",
+    "bio": "Flutter & React Native cross-platform engineer.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": false,
+    "pinnedRepos": [
+      { "name": "flutter-offline-sync", "stars": 132, "language": "Dart", "description": "SQLite offline-first sync engine for Flutter" },
+      { "name": "rn-biometric-auth", "stars": 39, "language": "TypeScript", "description": "FaceID/TouchID wrapper for React Native" }
+    ],
+    "tabRepos": [
+      { "name": "flutter-offline-sync", "stars": 132, "language": "Dart", "description": "SQLite offline-first sync engine for Flutter" },
+      { "name": "rn-biometric-auth", "stars": 39, "language": "TypeScript", "description": "FaceID/TouchID wrapper for React Native" },
+      { "name": "dart-state-helpers", "stars": 14, "language": "Dart", "description": "Lightweight Riverpod utilities" }
+    ],
+    "totalStars": 185,
+    "topLanguages": ["Dart", "TypeScript", "Kotlin"],
+    "archetype": "standard_pinned"
+  },
+  {
+    "id": "synth_gh_07",
+    "candidateName": "Synth Candidate 07",
+    "username": "synth-data-07",
+    "fullName": "Doan Khanh Linh",
+    "githubUrl": "https://github.com/synth-data-07",
+    "role": "Data Engineer",
+    "school": "VNU University of Science (HUS)",
+    "bio": "Spark, Airflow, dbt & streaming analytics pipelines.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": true,
+    "pinnedRepos": [
+      { "name": "kafka-flink-etl", "stars": 164, "language": "Scala", "description": "Real-time clickstream aggregation job" },
+      { "name": "dbt-warehouse-models", "stars": 58, "language": "SQL", "description": "Modular dimensional modeling with dbt" },
+      { "name": "airflow-k8s-dags", "stars": 41, "language": "Python", "description": "Dynamic KubernetesPodOperator DAGs" }
+    ],
+    "tabRepos": [
+      { "name": "kafka-flink-etl", "stars": 164, "language": "Scala", "description": "Real-time clickstream aggregation job" },
+      { "name": "dbt-warehouse-models", "stars": 58, "language": "SQL", "description": "Modular dimensional modeling with dbt" },
+      { "name": "airflow-k8s-dags", "stars": 41, "language": "Python", "description": "Dynamic KubernetesPodOperator DAGs" },
+      { "name": "great-expectations-demo", "stars": 17, "language": "Python", "description": "Data quality validation suite" }
+    ],
+    "totalStars": 280,
+    "topLanguages": ["Python", "SQL", "Scala"],
+    "archetype": "standard_pinned"
+  },
+  {
+    "id": "synth_gh_08",
+    "candidateName": "Synth Candidate 08",
+    "username": "synth-sec-08",
+    "fullName": "Bui Quang Minh",
+    "githubUrl": "https://github.com/synth-sec-08",
+    "role": "Security Engineer",
+    "school": "Academy of Cryptography Techniques (ACT)",
+    "bio": "Application security, static analysis, and CTF player.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": false,
+    "pinnedRepos": [
+      { "name": "jwt-auditor-cli", "stars": 88, "language": "Python", "description": "Automated JWT misconfiguration scanner" },
+      { "name": "owasp-node-checklist", "stars": 63, "language": "TypeScript", "description": "Express security hardening middleware" }
+    ],
+    "tabRepos": [
+      { "name": "jwt-auditor-cli", "stars": 88, "language": "Python", "description": "Automated JWT misconfiguration scanner" },
+      { "name": "owasp-node-checklist", "stars": 63, "language": "TypeScript", "description": "Express security hardening middleware" },
+      { "name": "ctf-writeups-2026", "stars": 25, "language": "Markdown", "description": "Web & Crypto CTF solutions" }
+    ],
+    "totalStars": 176,
+    "topLanguages": ["Python", "TypeScript", "C"],
+    "archetype": "standard_pinned"
+  },
+  {
+    "id": "synth_gh_09",
+    "candidateName": "Synth Candidate 09",
+    "username": "synth-nopinned-09",
+    "fullName": "Ngo Duc Nam",
+    "githubUrl": "https://github.com/synth-nopinned-09",
+    "role": "Backend Node.js Engineer",
+    "school": "Da Nang University of Science and Technology (DUT)",
+    "bio": "Building scalable APIs with NestJS and Redis.",
+    "is404": false,
+    "hasPinnedSection": false,
+    "hasReadmeSection": true,
+    "pinnedRepos": [],
+    "tabRepos": [
+      { "name": "nestjs-cqrs-sample", "stars": 74, "language": "TypeScript", "description": "CQRS + Event Sourcing with NestJS" },
+      { "name": "redis-bullmq-worker", "stars": 42, "language": "TypeScript", "description": "Reliable background job queue" },
+      { "name": "mongo-aggregation-lab", "stars": 19, "language": "JavaScript", "description": "Complex analytics pipelines" }
+    ],
+    "totalStars": 135,
+    "topLanguages": ["TypeScript", "JavaScript"],
+    "archetype": "no_pinned",
+    "notes": "No pinned repos on profile page; agent must switch to Repositories tab."
+  },
+  {
+    "id": "synth_gh_10",
+    "candidateName": "Synth Candidate 10",
+    "username": "synth-nopinned-10",
+    "fullName": "Dang Phuong Nga",
+    "githubUrl": "https://github.com/synth-nopinned-10",
+    "role": "Python Engineer",
+    "school": "Ton Duc Thang University (TDTU)",
+    "bio": "Python web scraping, FastAPI, and NLP pipelines.",
+    "is404": false,
+    "hasPinnedSection": false,
+    "hasReadmeSection": false,
+    "pinnedRepos": [],
+    "tabRepos": [
+      { "name": "fastapi-async-crawler", "stars": 91, "language": "Python", "description": "Async Playwright + httpx scraper" },
+      { "name": "vietnamese-ner-spacy", "stars": 55, "language": "Python", "description": "Custom NER pipeline for Vietnamese resumes" },
+      { "name": "pdf-table-extractor", "stars": 27, "language": "Python", "description": "Structured CV parser" },
+      { "name": "pytest-fixture-patterns", "stars": 11, "language": "Python", "description": "Clean integration test fixtures" }
+    ],
+    "totalStars": 184,
+    "topLanguages": ["Python", "SQL"],
+    "archetype": "no_pinned"
+  },
+  {
+    "id": "synth_gh_11",
+    "candidateName": "Synth Candidate 11",
+    "username": "synth-nopinned-11",
+    "fullName": "Truong Gia Phong",
+    "githubUrl": "https://github.com/synth-nopinned-11",
+    "role": "Java Spring Engineer",
+    "school": "University of Science - VNUHCM (HCMUS)",
+    "bio": "Java 21, Spring Boot 3, Kafka event-driven systems.",
+    "is404": false,
+    "hasPinnedSection": false,
+    "hasReadmeSection": true,
+    "pinnedRepos": [],
+    "tabRepos": [
+      { "name": "spring-kafka-outbox", "stars": 108, "language": "Java", "description": "Transactional outbox pattern with Debezium" },
+      { "name": "virtual-threads-bench", "stars": 49, "language": "Java", "description": "Project Loom throughput benchmarks" },
+      { "name": "resilience4j-patterns", "stars": 23, "language": "Java", "description": "Circuit breaker & retry templates" }
+    ],
+    "totalStars": 180,
+    "topLanguages": ["Java", "Kotlin", "SQL"],
+    "archetype": "no_pinned"
+  },
+  {
+    "id": "synth_gh_12",
+    "candidateName": "Synth Candidate 12",
+    "username": "synth-nopinned-12",
+    "fullName": "Ly Hai Quan",
+    "githubUrl": "https://github.com/synth-nopinned-12",
+    "role": "Rust Systems Engineer",
+    "school": "Hanoi University of Science and Technology (HUST)",
+    "bio": "Systems programming in Rust, WebAssembly, and Tokio.",
+    "is404": false,
+    "hasPinnedSection": false,
+    "hasReadmeSection": false,
+    "pinnedRepos": [],
+    "tabRepos": [
+      { "name": "tokio-mini-broker", "stars": 195, "language": "Rust", "description": "In-memory pub/sub message broker in Rust" },
+      { "name": "wasm-image-resizer", "stars": 64, "language": "Rust", "description": "Client-side WASM image processing" },
+      { "name": "rust-cli-template", "stars": 18, "language": "Rust", "description": "Clap + Tracing CLI skeleton" }
+    ],
+    "totalStars": 277,
+    "topLanguages": ["Rust", "C++", "WebAssembly"],
+    "archetype": "no_pinned"
+  },
+  {
+    "id": "synth_gh_13",
+    "candidateName": "Synth Candidate 13",
+    "username": "synth-nopinned-13",
+    "fullName": "Nguyen Ngoc Son",
+    "githubUrl": "https://github.com/synth-nopinned-13",
+    "role": "QA Automation Engineer",
+    "school": "University of Transport and Communications (UTC)",
+    "bio": "Playwright, Cypress & API contract testing.",
+    "is404": false,
+    "hasPinnedSection": false,
+    "hasReadmeSection": true,
+    "pinnedRepos": [],
+    "tabRepos": [
+      { "name": "playwright-e2e-suite", "stars": 53, "language": "TypeScript", "description": "Page object model E2E harness" },
+      { "name": "k6-load-test-kit", "stars": 34, "language": "JavaScript", "description": "Stress testing Express APIs" },
+      { "name": "newman-ci-reporter", "stars": 15, "language": "JavaScript", "description": "Postman CLI HTML dashboard" }
+    ],
+    "totalStars": 102,
+    "topLanguages": ["TypeScript", "JavaScript"],
+    "archetype": "no_pinned"
+  },
+  {
+    "id": "synth_gh_14",
+    "candidateName": "Synth Candidate 14",
+    "username": "synth-readme-14",
+    "fullName": "Vu Thi Thao",
+    "githubUrl": "https://github.com/synth-readme-14",
+    "role": "AI Agent Developer",
+    "school": "VNU University of Engineering and Technology (UET)",
+    "bio": "MSc Computer Science @ UET | LLM Agents, RAG, LangGraph & RLHF.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": true,
+    "pinnedRepos": [
+      { "name": "agentic-rag-eval", "stars": 240, "language": "Python", "description": "Evaluation benchmark for multi-hop RAG agents" },
+      { "name": "chrome-ext-dom-agent", "stars": 87, "language": "TypeScript", "description": "DOM action grounding in Manifest V3" }
+    ],
+    "tabRepos": [
+      { "name": "agentic-rag-eval", "stars": 240, "language": "Python", "description": "Evaluation benchmark for multi-hop RAG agents" },
+      { "name": "chrome-ext-dom-agent", "stars": 87, "language": "TypeScript", "description": "DOM action grounding in Manifest V3" },
+      { "name": "rlhf-reward-modeling", "stars": 62, "language": "Python", "description": "Pairwise preference reward trainer" },
+      { "name": "prompt-version-cli", "stars": 29, "language": "TypeScript", "description": "Git-friendly prompt diffing tool" }
+    ],
+    "totalStars": 418,
+    "topLanguages": ["Python", "TypeScript"],
+    "archetype": "rich_bio_readme",
+    "notes": "Rich profile README and detailed academic bio."
+  },
+  {
+    "id": "synth_gh_15",
+    "candidateName": "Synth Candidate 15",
+    "username": "synth-readme-15",
+    "fullName": "Tran Quoc Tuan",
+    "githubUrl": "https://github.com/synth-readme-15",
+    "role": "Fullstack Architect",
+    "school": "Hanoi University of Science and Technology (HUST)",
+    "bio": "10+ yrs building SaaS platforms | Open-source maintainer | Mentor.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": true,
+    "pinnedRepos": [
+      { "name": "monorepo-turborepo-guide", "stars": 410, "language": "TypeScript", "description": "Enterprise pnpm + Turborepo reference architecture" },
+      { "name": "react-table-virtualized", "stars": 156, "language": "TypeScript", "description": "100k-row smooth virtualized React table" },
+      { "name": "oauth2-pkce-server", "stars": 89, "language": "Go", "description": "Lightweight OIDC provider" }
+    ],
+    "tabRepos": [
+      { "name": "monorepo-turborepo-guide", "stars": 410, "language": "TypeScript", "description": "Enterprise pnpm + Turborepo reference architecture" },
+      { "name": "react-table-virtualized", "stars": 156, "language": "TypeScript", "description": "100k-row smooth virtualized React table" },
+      { "name": "oauth2-pkce-server", "stars": 89, "language": "Go", "description": "Lightweight OIDC provider" },
+      { "name": "postgres-tuning-notes", "stars": 72, "language": "SQL", "description": "Indexing & EXPLAIN ANALYZE handbook" }
+    ],
+    "totalStars": 727,
+    "topLanguages": ["TypeScript", "Go", "SQL"],
+    "archetype": "rich_bio_readme"
+  },
+  {
+    "id": "synth_gh_16",
+    "candidateName": "Synth Candidate 16",
+    "username": "synth-readme-16",
+    "fullName": "Pham Minh Uyen",
+    "githubUrl": "https://github.com/synth-readme-16",
+    "role": "Frontend Design Engineer",
+    "school": "RMIT University Vietnam",
+    "bio": "Design Systems, Radix UI, Framer Motion & WebGL experiments.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": true,
+    "pinnedRepos": [
+      { "name": "radix-shadcn-kit", "stars": 175, "language": "TypeScript", "description": "Accessible enterprise UI primitives" },
+      { "name": "svg-motion-icons", "stars": 92, "language": "JavaScript", "description": "Micro-interaction icon pack" }
+    ],
+    "tabRepos": [
+      { "name": "radix-shadcn-kit", "stars": 175, "language": "TypeScript", "description": "Accessible enterprise UI primitives" },
+      { "name": "svg-motion-icons", "stars": 92, "language": "JavaScript", "description": "Micro-interaction icon pack" },
+      { "name": "css-grid-patterns", "stars": 44, "language": "CSS", "description": "Responsive dashboard layouts" },
+      { "name": "a11y-audit-scripts", "stars": 21, "language": "TypeScript", "description": "Automated axe-core checks" }
+    ],
+    "totalStars": 332,
+    "topLanguages": ["TypeScript", "JavaScript", "CSS"],
+    "archetype": "rich_bio_readme"
+  },
+  {
+    "id": "synth_gh_17",
+    "candidateName": "Synth Candidate 17",
+    "username": "synth-readme-17",
+    "fullName": "Nguyen Thanh Vinh",
+    "githubUrl": "https://github.com/synth-readme-17",
+    "role": "MLOps Engineer",
+    "school": "HCMUT - Ho Chi Minh City University of Technology",
+    "bio": "MLOps, vLLM serving, Triton Inference Server & GPU cluster observability.",
+    "is404": false,
+    "hasPinnedSection": true,
+    "hasReadmeSection": true,
+    "pinnedRepos": [
+      { "name": "vllm-k8s-autoscaler", "stars": 265, "language": "Python", "description": "Queue-depth autoscaling for LLM inference pods" },
+      { "name": "mlflow-registry-sync", "stars": 74, "language": "Python", "description": "Cross-region artifact promotion CLI" }
+    ],
+    "tabRepos": [
+      { "name": "vllm-k8s-autoscaler", "stars": 265, "language": "Python", "description": "Queue-depth autoscaling for LLM inference pods" },
+      { "name": "mlflow-registry-sync", "stars": 74, "language": "Python", "description": "Cross-region artifact promotion CLI" },
+      { "name": "gpu-dcgm-dashboards", "stars": 51, "language": "JSON", "description": "Grafana dashboards for NVIDIA DCGM" },
+      { "name": "cuda-docker-bases", "stars": 22, "language": "Dockerfile", "description": "Slim CUDA runtime containers" }
+    ],
+    "totalStars": 412,
+    "topLanguages": ["Python", "Shell", "Dockerfile"],
+    "archetype": "rich_bio_readme"
+  },
+  {
+    "id": "synth_gh_18",
+    "candidateName": "Synth Candidate 18",
+    "username": "nonexistent-synth-404-a",
+    "fullName": "",
+    "githubUrl": "https://github.com/nonexistent-synth-404-a",
+    "role": "Backend Engineer",
+    "school": "",
+    "bio": "",
+    "is404": true,
+    "hasPinnedSection": false,
+    "hasReadmeSection": false,
+    "pinnedRepos": [],
+    "tabRepos": [],
+    "totalStars": 0,
+    "topLanguages": [],
+    "archetype": "error_404",
+    "notes": "Broken GitHub link returning HTTP 404."
+  },
+  {
+    "id": "synth_gh_19",
+    "candidateName": "Synth Candidate 19",
+    "username": "deleted-account-404-b",
+    "fullName": "",
+    "githubUrl": "https://github.com/deleted-account-404-b",
+    "role": "Fullstack Engineer",
+    "school": "",
+    "bio": "",
+    "is404": true,
+    "hasPinnedSection": false,
+    "hasReadmeSection": false,
+    "pinnedRepos": [],
+    "tabRepos": [],
+    "totalStars": 0,
+    "topLanguages": [],
+    "archetype": "error_404",
+    "notes": "Deactivated or renamed GitHub account."
+  },
+  {
+    "id": "synth_gh_20",
+    "candidateName": "Synth Candidate 20",
+    "username": "typo-url-404-c",
+    "fullName": "",
+    "githubUrl": "https://github.com/typo-url-404-c",
+    "role": "Frontend Engineer",
+    "school": "",
+    "bio": "",
+    "is404": true,
+    "hasPinnedSection": false,
+    "hasReadmeSection": false,
+    "pinnedRepos": [],
+    "tabRepos": [],
+    "totalStars": 0,
+    "topLanguages": [],
+    "archetype": "error_404",
+    "notes": "Typo in CV GitHub username causing 404 Not Found."
+  }
+]

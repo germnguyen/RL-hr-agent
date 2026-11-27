@@ -16,6 +16,20 @@ const rlService = {
   sendFeedback: async (payload) => {
     return await API.post("/rl/feedback", payload);
   },
+
+  getPpoDatasets: async () => {
+    return await API.get("/rl/ppo/datasets");
+  },
+
+  trainPpoAgent: async (
+    params = { episodes: 200, useActionMasking: true, clipEpsilon: 0.2 }
+  ) => {
+    return await API.post("/rl/ppo/train", params);
+  },
+
+  simulatePpo: async (datasetType = "synthetic", options = {}) => {
+    return await API.post("/rl/ppo/simulate", { datasetType, ...options });
+  },
 };
 
 export default rlService;

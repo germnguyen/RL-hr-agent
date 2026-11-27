@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import {
+  Bot,
   ChevronLeft,
   ChevronRight,
+  Compass,
   LayoutGrid,
   BarChart3,
   Network,
@@ -27,6 +29,8 @@ const menuItems = [
     label: "Quy trình tuyển dụng",
   },
   { path: "/upload-cv", icon: <Upload />, label: "Upload CV" },
+  { path: "/dqn-screening", icon: <Bot />, label: "Môi trường DQN" },
+  { path: "/ppo-verification", icon: <Compass />, label: "Môi trường PPO" },
   { path: "/candidates", icon: <Users />, label: "Quản lý ứng viên" },
   { path: "/jobs", icon: <Briefcase />, label: "Danh sách công việc" },
 ];
