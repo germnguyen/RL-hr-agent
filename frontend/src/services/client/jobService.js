@@ -7,8 +7,8 @@ const jobService = {
     return res;
   },
 
-  getCandidatesByJob: async (id) => {
-    const res = await API.get(`/job/${id}/candidates`);
+  getCandidatesByJob: async (id, params = {}) => {
+    const res = await API.get(`/job/${id}/candidates`, { params });
     return res;
   },
 

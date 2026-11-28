@@ -38,6 +38,21 @@ const getStatusConfig = (status) =>
     cardBorder: 'border-l-[3px] border-l-brand',
   };
 
+const RL_BADGE_MAP = {
+  ACCEPT: {
+    label: 'DQN: Duyệt',
+    className: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  },
+  HOLD: {
+    label: 'DQN: Giữ',
+    className: 'bg-amber-50 text-amber-700 border-amber-200',
+  },
+  REJECT: {
+    label: 'DQN: Loại',
+    className: 'bg-rose-50 text-rose-700 border-rose-200',
+  },
+};
+
 const STOP_DRAG_EVENTS = {
   onPointerDown: (e) => e.stopPropagation(),
   onMouseDown: (e) => e.stopPropagation(),
@@ -296,6 +311,22 @@ const CandidateCard = ({ candidate, onStatusChange, isPending = false }) => {
           <div className="text-[11.5px] leading-snug text-subtle truncate" title={position}>
             {position}
           </div>
+          {candidate.rlRecommendation?.actionLabel && (
+            <div className="mt-1">
+              <span
+                className={cn(
+                  'inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 leading-none rounded-sm border',
+                  (RL_BADGE_MAP[candidate.rlRecommendation.actionLabel] || RL_BADGE_MAP.HOLD).className
+                )}
+                title={candidate.rlRecommendation.reasoning || ''}
+              >
+                {(RL_BADGE_MAP[candidate.rlRecommendation.actionLabel] || RL_BADGE_MAP.HOLD).label}
+                {typeof candidate.rlRecommendation.score === 'number'
+                  ? ` • ${candidate.rlRecommendation.score}đ`
+                  : ''}
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Compact Card Footer */}

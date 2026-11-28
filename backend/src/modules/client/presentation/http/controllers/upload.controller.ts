@@ -24,14 +24,18 @@ export const uploadCV = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    const { candidate } = await uploadCVUseCase.execute(
+    const { candidate, rlRecommendation } = await uploadCVUseCase.execute(
       userID,
       jobID,
       cvFile,
       avatarFile,
     );
 
-    res.status(200).json({ message: 'CV processed successfully', candidate });
+    res.status(200).json({
+      message: 'CV processed successfully',
+      candidate,
+      rlRecommendation,
+    });
   } catch (error: unknown) {
     const e = error as { message?: string };
     const statusCode = e.message?.includes('Vui lòng') ? 400 : 500;

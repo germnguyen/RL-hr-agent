@@ -29,6 +29,7 @@ export function normalizeCandidate(raw) {
     name: raw?.fullName || 'Chưa cập nhật',
     position: raw?.jobTitle || 'Chưa cập nhật',
     status: kanbanStatus,
+    ...(raw?.rlRecommendation ? { rlRecommendation: raw.rlRecommendation } : {}),
   };
 }
 

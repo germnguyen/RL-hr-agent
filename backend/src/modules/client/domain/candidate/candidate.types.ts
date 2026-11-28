@@ -44,6 +44,43 @@ export interface IProject {
   projectLink: string;
 }
 
+export type RlActionLabel = "REJECT" | "ACCEPT" | "HOLD";
+export type DqnFilterAction = RlActionLabel | "UNSCORED";
+export type CandidateSortBy = "newest" | "dqn_priority";
+
+export interface ICandidateScreeningQuery {
+  jobId?: string;
+  dqnAction?: DqnFilterAction;
+  sortBy?: CandidateSortBy;
+}
+
+export interface IRlHumanFeedback {
+  isAgree: boolean;
+  humanAction: number;
+  humanActionLabel: RlActionLabel;
+  updatedAt?: Date;
+}
+
+export interface IRlRecommendation {
+  action: number;
+  actionLabel: RlActionLabel;
+  score: number;
+  qValues: {
+    reject: number;
+    accept: number;
+    hold: number;
+  };
+  stateVector: number[];
+  quotaContext?: {
+    budgetK: number;
+    kRemain: number;
+    totalCandidates: number;
+  };
+  reasoning: string;
+  humanFeedback?: IRlHumanFeedback | null;
+  evaluatedAt?: Date;
+}
+
 export interface ICandidateSummaryProfile {
   id?: string | null;
   jobID: string | null;
@@ -57,7 +94,9 @@ export interface ICandidateSummaryProfile {
   isVerify?: boolean;
   status: CandidateStatus;
   verificationStatus: VerificationStatus;
+  rlRecommendation?: IRlRecommendation | null;
   appliedAt: Date | undefined;
+  updatedAt?: Date | undefined;
 }
 
 export interface ICandidateDetailProfile {
@@ -67,12 +106,14 @@ export interface ICandidateDetailProfile {
   status: CandidateStatus;
   verificationStatus: VerificationStatus;
   objective: string;
+  fullTextContent?: string;
   personal: IPersonal;
   educations: IEducation[];
   experiences: IExperience[];
   projects: IProject[];
   allSkills: string[];
   duration: string;
+  rlRecommendation?: IRlRecommendation | null;
   createdAt: Date | undefined;
   updatedAt: Date | undefined;
 }
@@ -91,6 +132,7 @@ export interface ICandidateProps {
   educations?: Partial<IEducation>[];
   experiences?: Partial<IExperience>[];
   projects?: Partial<IProject>[];
+  rlRecommendation?: IRlRecommendation | null;
   createdAt?: Date;
   updatedAt?: Date;
 }

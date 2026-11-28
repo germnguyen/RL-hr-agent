@@ -7,42 +7,73 @@ import { IAIService } from '../../application/ports/services/ai.service';
 
 dotenv.config();
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || '' });
+const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || '').trim();
+const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
-const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'];
+// Danh sách model free đã kiểm chứng trên Google AI Studio, ưu tiên tốc độ nhanh trước
+const GEMINI_MODELS = [
+  'gemini-2.5-flash',
+  'gemini-3.1-flash-lite',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite-preview',
+  'gemini-flash-lite-latest',
+  'gemini-3-flash-preview',
+  'gemini-3.5-flash',
+];
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const generateWithRetry = async (contents: any, maxRetries = 3, delayMs = 25000): Promise<string | undefined> => {
-  for (const model of GEMINI_MODELS) {
-    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+const parseJsonResponse = (text: string): any => {
+  const cleaned = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+  return JSON.parse(cleaned);
+};
+
+const generateWithRetry = async (contents: any, maxRounds = 2, delayMs = 2000): Promise<string | undefined> => {
+  let lastError: unknown;
+
+  for (let round = 1; round <= maxRounds; round++) {
+    for (const model of GEMINI_MODELS) {
       try {
+        const config: Record<string, any> = {
+          responseMimeType: 'application/json',
+        };
+        if (model.startsWith('gemini-2.5')) {
+          config.thinkingConfig = { thinkingBudget: 0 };
+        }
+
         const response = await ai.models.generateContent({
           model,
           contents,
-          config: { responseMimeType: 'application/json' },
+          config,
         });
         return response.text;
       } catch (err: any) {
+        lastError = err;
         const status = err?.status || err?.error?.code || (err?.message?.includes('429') ? 429 : 500);
 
-        if (status === 404) {
-          console.warn(`[Gemini] Model ${model} không tồn tại. Đổi model...`);
-          break;
+        if (status === 404 || status === 400) {
+          console.warn(`[Gemini] Model ${model} không khả dụng (${status}). Chuyển model tiếp theo...`);
+          continue;
         }
 
-        if (status !== 429) throw err;
-
-        if (attempt < maxRetries) {
-          console.warn(`[Gemini] Quá tải ${model} (Lần ${attempt}/${maxRetries}). Đợi ${delayMs / 1000}s...`);
-          await delay(delayMs);
-        } else {
-          console.warn(`[Gemini] Cạn kiệt Quota cho ${model}. Chuyển model tiếp theo...`);
+        if (status === 429 || status === 503) {
+          console.warn(`[Gemini] Model ${model} quá tải/hết quota (${status}). Chuyển ngay sang model tiếp theo...`);
+          continue;
         }
+
+        throw err;
       }
     }
+
+    if (round < maxRounds) {
+      console.warn(`[Gemini] Hết vòng ${round}/${maxRounds}. Đợi ${delayMs / 1000}s rồi thử lại...`);
+      await delay(delayMs);
+    }
   }
-  throw new Error('[Gemini] Đã thử hết các Model và số lần Retry nhưng vẫn thất bại toàn tập.');
+
+  throw lastError instanceof Error
+    ? lastError
+    : new Error('[Gemini] Đã thử hết các Model và số lần Retry nhưng vẫn thất bại toàn tập.');
 };
 
 export class GeminiService implements IAIService {
@@ -54,7 +85,7 @@ export class GeminiService implements IAIService {
       ];
 
       const textResponse = await generateWithRetry(contents);
-      return textResponse ? JSON.parse(textResponse) : null;
+      return textResponse ? parseJsonResponse(textResponse) : null;
     } catch (error) {
       const msg = error instanceof Error ? error.message : String(error);
       console.error('Lỗi OCR và trích xuất dữ liệu CV:', msg);
@@ -70,7 +101,7 @@ export class GeminiService implements IAIService {
       ];
 
       const textResponse = await generateWithRetry(contents);
-      return textResponse ? JSON.parse(textResponse) : null;
+      return textResponse ? parseJsonResponse(textResponse) : null;
     } catch (error) {
       const msg = error instanceof Error ? error.message : String(error);
       console.error('Lỗi phân tích AI ứng viên:', msg);
@@ -88,7 +119,7 @@ export class GeminiService implements IAIService {
 
       const textResponse = await generateWithRetry(contents);
       if (!textResponse) return null;
-      const parsed = JSON.parse(textResponse) as { subject?: string; html?: string };
+      const parsed = parseJsonResponse(textResponse) as { subject?: string; html?: string };
 
       return {
         subject: String(parsed.subject ?? '').trim(),

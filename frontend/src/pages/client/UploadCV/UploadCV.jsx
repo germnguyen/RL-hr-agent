@@ -1,7 +1,9 @@
 import { useState, useRef, useCallback, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import axios from "axios";
 import jobService from "../../../services/client/jobService";
+import uploadService from "../../../services/client/uploadService";
+import rlService from "../../../services/client/rlService";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -31,9 +33,38 @@ import {
   Briefcase,
   CheckCircle2,
   Camera,
+  Bot,
+  ThumbsUp,
+  ThumbsDown,
+  Clock,
+  CheckCircle,
+  XCircle,
+  ArrowRight,
 } from "lucide-react";
 
+const RL_ACTION_META = {
+  ACCEPT: {
+    label: "DUYỆT PHỎNG VẤN (ACCEPT)",
+    badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    cardAccent: "border-l-4 border-l-emerald-500",
+    Icon: CheckCircle,
+  },
+  HOLD: {
+    label: "TẠM GIỮ XEM XÉT (HOLD)",
+    badgeClass: "bg-amber-50 text-amber-700 border-amber-200",
+    cardAccent: "border-l-4 border-l-amber-500",
+    Icon: Clock,
+  },
+  REJECT: {
+    label: "LOẠI HỒ SƠ (REJECT)",
+    badgeClass: "bg-rose-50 text-rose-700 border-rose-200",
+    cardAccent: "border-l-4 border-l-rose-500",
+    Icon: XCircle,
+  },
+};
+
 const UploadCV = () => {
+  const navigate = useNavigate();
   const fileInputRef = useRef(null);
   const imageInputRef = useRef(null);
 
@@ -45,6 +76,9 @@ const UploadCV = () => {
   const [uploadedFiles, setUploadedFiles] = useState([]);
   const [jobId, setJobId] = useState("");
   const [analysisResult, setAnalysisResult] = useState(null);
+  const [rlResult, setRlResult] = useState(null);
+  const [feedbackLoading, setFeedbackLoading] = useState(false);
+  const [feedbackResult, setFeedbackResult] = useState(null);
   const [jobList, setJobList] = useState([]);
 
   useEffect(() => {
@@ -194,6 +228,8 @@ const UploadCV = () => {
 
     setUploading(true);
     setAnalysisResult(null);
+    setRlResult(null);
+    setFeedbackResult(null);
 
     try {
       const token = localStorage.getItem("token");
@@ -203,26 +239,25 @@ const UploadCV = () => {
         return;
       }
 
-      const formData = new FormData();
-      formData.append("cv", selectedFile);
-      if (selectedImage) {
-        formData.append("avatar", selectedImage);
+      const uploadRes = await uploadService.uploadCV(
+        selectedFile,
+        jobId.trim(),
+        selectedImage
+      );
+
+      const candidate = uploadRes?.candidate || uploadRes?.newCandidate;
+      const cvLink = uploadRes?.cvLink || candidate?.personal?.cvLink;
+      const candidateID = candidate?.id || candidate?._id;
+      const rlRecommendation =
+        uploadRes?.rlRecommendation || candidate?.rlRecommendation || null;
+
+      if (rlRecommendation) {
+        setRlResult({
+          candidateId: candidateID,
+          candidateName: candidate?.personal?.fullName || selectedFile.name,
+          rlRecommendation,
+        });
       }
-      formData.append("jobID", jobId.trim());
-
-      const baseURL =
-        import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
-
-      const uploadRes = await axios.post(`${baseURL}/upload/cv`, formData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-          Authorization: `Bearer ${token}`,
-        },
-        withCredentials: true,
-      });
-
-      const { cvLink, newCandidate } = uploadRes.data || {};
-      const candidateID = newCandidate?.id || newCandidate?._id;
 
       const newFile = {
         id: candidateID || Date.now(),
@@ -230,6 +265,7 @@ const UploadCV = () => {
         size: selectedFile.size,
         date: new Date().toLocaleDateString("vi-VN"),
         cvLink,
+        rlRecommendation,
       };
       setUploadedFiles((prev) => [newFile, ...prev]);
       setSelectedFile(null);
@@ -244,6 +280,88 @@ const UploadCV = () => {
       toast.error(error?.response?.data?.message || "Upload thất bại!");
     } finally {
       setUploading(false);
+    }
+  };
+
+  const handleRlFeedback = async (humanAction, isAgree) => {
+    if (!rlResult?.rlRecommendation?.stateVector?.length || feedbackLoading) return;
+
+    const actionLabels = ["REJECT", "ACCEPT", "HOLD"];
+    const humanActionLabel = actionLabels[humanAction] || "HOLD";
+    const prevFeedbackResult = feedbackResult;
+    const prevRlResult = rlResult;
+
+    // Optimistic UI: cập nhật ngay phản hồi HR và hiển thị tức thì
+    setFeedbackResult({
+      isAgree,
+      humanAction,
+      message: isAgree
+        ? "Đã ghi nhận đồng ý đề xuất (đang đồng bộ Policy Network...)"
+        : `Đã chuyển sang ${humanActionLabel} (đang đồng bộ Policy Network...)`,
+      oldQValues: [],
+      newQValues: [],
+    });
+    setRlResult((prev) =>
+      prev
+        ? {
+            ...prev,
+            rlRecommendation: {
+              ...prev.rlRecommendation,
+              humanFeedback: {
+                isAgree: Boolean(isAgree),
+                humanAction,
+                humanActionLabel,
+                updatedAt: new Date().toISOString(),
+              },
+            },
+          }
+        : prev
+    );
+
+    setFeedbackLoading(true);
+    try {
+      const rec = prevRlResult.rlRecommendation;
+      const res = await rlService.sendFeedback({
+        candidateId: prevRlResult.candidateId,
+        state: rec.stateVector,
+        originalAction: rec.action,
+        humanAction,
+        isAgree,
+        applyStatus: humanAction === 1,
+      });
+      setFeedbackResult({
+        isAgree,
+        humanAction,
+        message: res?.message || "Đã cập nhật phản hồi DQN Agent!",
+        oldQValues: res?.oldQValues || [],
+        newQValues: res?.newQValues || [],
+      });
+      if (Array.isArray(res?.newQValues) && res.newQValues.length === 3) {
+        setRlResult((prev) =>
+          prev
+            ? {
+                ...prev,
+                rlRecommendation: {
+                  ...prev.rlRecommendation,
+                  qValues: {
+                    reject: res.newQValues[0],
+                    accept: res.newQValues[1],
+                    hold: res.newQValues[2],
+                  },
+                },
+              }
+            : prev
+        );
+      }
+      toast.success(res?.message || "Đã gửi phản hồi huấn luyện DQN Agent!");
+    } catch (error) {
+      // Rollback nếu gửi thất bại
+      setFeedbackResult(prevFeedbackResult);
+      setRlResult(prevRlResult);
+      console.error("Lỗi gửi phản hồi RLHF:", error);
+      toast.error("Không thể gửi phản hồi RLHF, đã khôi phục trạng thái!");
+    } finally {
+      setFeedbackLoading(false);
     }
   };
 
@@ -669,6 +787,202 @@ const UploadCV = () => {
           </div>
         </div>
       )}
+
+      {/* DQN Agent Recommendation Card */}
+      {rlResult?.rlRecommendation && (() => {
+        const rec = rlResult.rlRecommendation;
+        const meta = RL_ACTION_META[rec.actionLabel] || RL_ACTION_META.HOLD;
+        const ActionIcon = meta.Icon;
+        const qItems = [
+          { key: "ACCEPT", label: "Q(ACCEPT)", value: rec.qValues?.accept ?? 0 },
+          { key: "HOLD", label: "Q(HOLD)", value: rec.qValues?.hold ?? 0 },
+          { key: "REJECT", label: "Q(REJECT)", value: rec.qValues?.reject ?? 0 },
+        ];
+        const maxQ = Math.max(...qItems.map((q) => q.value));
+
+        return (
+          <Card
+            className={cn(
+              "border-border/80 bg-white p-5 shadow-xs space-y-4 rounded-sm",
+              meta.cardAccent
+            )}
+          >
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-3.5">
+              <div className="flex items-center gap-3">
+                <div className="flex size-10 items-center justify-center rounded-sm bg-brand/10 text-brand shrink-0">
+                  <Bot className="size-5" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3 className="text-base font-bold text-ink">
+                      Gợi ý Sàng lọc từ DQN Agent
+                    </h3>
+                    <Badge
+                      className={cn(
+                        "rounded-sm border text-[11px] font-semibold px-2 py-0.5 inline-flex items-center gap-1",
+                        meta.badgeClass
+                      )}
+                    >
+                      <ActionIcon className="size-3.5" />
+                      {meta.label}
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-subtle mt-0.5">
+                    Ứng viên: <span className="font-semibold text-ink">{rlResult.candidateName}</span>
+                    {rec.quotaContext && (
+                      <>
+                        {" "}• Hạn ngạch còn{" "}
+                        <span className="font-semibold text-ink">
+                          {rec.quotaContext.kRemain}/{rec.quotaContext.budgetK}
+                        </span>{" "}
+                        suất phỏng vấn
+                      </>
+                    )}
+                  </p>
+                </div>
+              </div>
+
+              {rlResult.candidateId && (
+                <div className="flex items-center gap-2 shrink-0">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="h-8 text-xs rounded-sm border-slate-200"
+                    onClick={() => navigate(`/candidates/${rlResult.candidateId}`)}
+                  >
+                    Xem hồ sơ
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    className="h-8 text-xs rounded-sm bg-brand hover:bg-brand-dark text-white gap-1"
+                    onClick={() =>
+                      navigate(`/candidates/${rlResult.candidateId}/ai-analysis`)
+                    }
+                  >
+                    Phân tích AI sâu <ArrowRight className="size-3.5" />
+                  </Button>
+                </div>
+              )}
+            </div>
+
+            {/* Score & Q-values */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+              <div className="lg:col-span-5 rounded-sm border border-slate-100 bg-slate-50/70 p-3.5 flex flex-col justify-between space-y-2">
+                <div className="flex items-center justify-between text-xs font-semibold">
+                  <span className="text-slate-600">Điểm năng lực tổng hợp M(c, j)</span>
+                  <span className="text-brand font-bold text-base">{rec.score}/100</span>
+                </div>
+                <Progress value={rec.score || 0} className="h-2" />
+                <p className="text-xs text-slate-600 leading-relaxed">{rec.reasoning}</p>
+              </div>
+
+              <div className="lg:col-span-7 grid grid-cols-3 gap-2.5">
+                {qItems.map((item) => {
+                  const isBest = item.value === maxQ;
+                  return (
+                    <div
+                      key={item.key}
+                      className={cn(
+                        "rounded-sm border p-3 flex flex-col justify-between",
+                        isBest
+                          ? "border-brand/40 bg-blue-50/50 ring-1 ring-brand/20"
+                          : "border-slate-200/80 bg-white"
+                      )}
+                    >
+                      <span className="text-[11px] font-semibold text-slate-500">
+                        {item.label}
+                      </span>
+                      <span
+                        className={cn(
+                          "text-lg font-bold font-mono mt-1",
+                          isBest ? "text-brand" : "text-ink"
+                        )}
+                      >
+                        {item.value}
+                      </span>
+                      <span className="text-[10px] text-subtle mt-0.5">
+                        {isBest ? "Hành động tối ưu" : "Giá trị kỳ vọng"}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* RLHF Feedback Controls */}
+            <div className="rounded-sm border border-slate-200/80 bg-slate-50/60 p-3.5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="text-xs">
+                <div className="font-semibold text-ink">
+                  Phản hồi HR (RLHF — Huấn luyện trực tiếp Policy Network)
+                </div>
+                <div className="text-subtle mt-0.5">
+                  {feedbackResult ? (
+                    <span className="text-emerald-700 font-medium">
+                      ✓ {feedbackResult.message}
+                      {feedbackResult.newQValues?.length === 3 &&
+                        ` • Q mới: [R=${feedbackResult.newQValues[0]}, A=${feedbackResult.newQValues[1]}, H=${feedbackResult.newQValues[2]}]`}
+                    </span>
+                  ) : (
+                    "Xác nhận hoặc điều chỉnh gợi ý để Agent tự cập nhật trọng số cho các hồ sơ sau."
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <Button
+                  type="button"
+                  size="sm"
+                  disabled={feedbackLoading}
+                  className="h-8 text-xs rounded-sm bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5"
+                  onClick={() => handleRlFeedback(rec.action, true)}
+                >
+                  <ThumbsUp className="size-3.5" />
+                  Đồng ý đề xuất
+                </Button>
+                {rec.action !== 1 && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={feedbackLoading}
+                    className="h-8 text-xs rounded-sm border-emerald-200 text-emerald-700 hover:bg-emerald-50"
+                    onClick={() => handleRlFeedback(1, false)}
+                  >
+                    Đổi thành Duyệt
+                  </Button>
+                )}
+                {rec.action !== 2 && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={feedbackLoading}
+                    className="h-8 text-xs rounded-sm border-amber-200 text-amber-700 hover:bg-amber-50"
+                    onClick={() => handleRlFeedback(2, false)}
+                  >
+                    Đổi thành Tạm giữ
+                  </Button>
+                )}
+                {rec.action !== 0 && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={feedbackLoading}
+                    className="h-8 text-xs rounded-sm border-rose-200 text-rose-700 hover:bg-rose-50 gap-1"
+                    onClick={() => handleRlFeedback(0, false)}
+                  >
+                    <ThumbsDown className="size-3.5" />
+                    Đổi thành Loại
+                  </Button>
+                )}
+              </div>
+            </div>
+          </Card>
+        );
+      })()}
 
       {/* AI Analysis Result */}
       {analysisResult && (

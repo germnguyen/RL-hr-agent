@@ -1,4 +1,12 @@
-import type { CandidateEntity, CandidateStatus, VerificationStatus, IPersonal } from '../../../domain/candidate';
+import type {
+  CandidateEntity,
+  CandidateStatus,
+  VerificationStatus,
+  IPersonal,
+  IRlHumanFeedback,
+  IRlRecommendation,
+} from '../../../domain/candidate';
+import type { IJobCandidateContextDoc } from '../services/dqn-screening.service';
 
 export interface ICandidateData {
   jobID?: string;
@@ -22,12 +30,29 @@ export interface ICanidateWithScore {
   id: string;
   personal: Partial<IPersonal>;
   matchingScore: number | null;
+  status?: CandidateStatus;
+  rlRecommendation?: IRlRecommendation | null;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+export interface IBatchScreeningFilter {
+  jobId?: string;
+  candidateIds?: string[];
+  onlyUnscored?: boolean;
 }
 
 export interface ICandidateReadRepo {
   getById(id: string): Promise<CandidateEntity | null>;
 
-  getCandidates(userID: string): Promise<CandidateEntity[]>;
+  getCandidates(userID: string, jobID?: string): Promise<CandidateEntity[]>;
+
+  getCandidatesForBatchScreening(
+    userID: string,
+    filter: IBatchScreeningFilter
+  ): Promise<CandidateEntity[]>;
+
+  getJobScreeningContextDocs(jobID: string): Promise<IJobCandidateContextDoc[]>;
 
   checkExistsCandidate(email: string): Promise<boolean>;
 
@@ -37,7 +62,7 @@ export interface ICandidateReadRepo {
 
   getForStatistics(userId: string, startDate?: Date, endDate?: Date, status?: string): Promise<{ createdAt?: Date, updatedAt?: Date }[]>;
 
-  getCanidateByJob(jobID: string): Promise<ICanidateWithScore[]>;
+  getCanidateByJob(jobID: string, userID?: string): Promise<ICanidateWithScore[]>;
 }
 
 export interface ICandidateWriteRepo {
@@ -46,4 +71,16 @@ export interface ICandidateWriteRepo {
   updateStatus(candidateID: string, status: IStatus): Promise<void>;
 
   update(candidate: CandidateEntity): Promise<CandidateEntity | null>;
+
+  updateRlRecommendation(
+    candidateID: string,
+    rlRecommendation: IRlRecommendation
+  ): Promise<void>;
+
+  recordRlFeedback(
+    candidateID: string,
+    userID: string,
+    feedback: IRlHumanFeedback,
+    applyStatus?: boolean
+  ): Promise<boolean>;
 }

@@ -1,9 +1,15 @@
 import mongoose from 'mongoose';
 import Candidate from '../models/candidate.model';
 import { CandidateEntity } from '../../../domain/candidate/candidate.entity';
-import type { ICandidateReadRepo, ICandidateWriteRepo } from '../../../application/ports/repositories/candidate.interface';
-import type { IStatus } from '../../../application/ports/repositories/candidate.interface';
-import type { ICanidateWithScore } from '../../../application/ports/repositories/candidate.interface';
+import type {
+  IBatchScreeningFilter,
+  ICandidateReadRepo,
+  ICandidateWriteRepo,
+  ICanidateWithScore,
+  IStatus,
+} from '../../../application/ports/repositories/candidate.interface';
+import type { IJobCandidateContextDoc } from '../../../application/ports/services/dqn-screening.service';
+import type { IRlHumanFeedback, IRlRecommendation } from '../../../domain/candidate';
 
 export class CandidateRepository implements ICandidateReadRepo, ICandidateWriteRepo {
   private mapToEntity(doc: any | null): CandidateEntity | null {
@@ -21,6 +27,7 @@ export class CandidateRepository implements ICandidateReadRepo, ICandidateWriteR
       educations: doc.educations,
       experiences: doc.experiences,
       projects: doc.projects,
+      rlRecommendation: doc.rlRecommendation ?? null,
       createdAt: doc.createdAt,
       updatedAt: doc.updatedAt,
     });
@@ -46,13 +53,21 @@ export class CandidateRepository implements ICandidateReadRepo, ICandidateWriteR
     return this.mapToEntity(candidate);
   }
 
-  public async getCandidates(userID: string): Promise<CandidateEntity[]> {
+  public async getCandidates(userID: string, jobID?: string): Promise<CandidateEntity[]> {
     const objectId = new mongoose.Types.ObjectId(userID);
+    const filter: Record<string, unknown> = { addedBy: objectId };
+    if (jobID) {
+      if (!mongoose.Types.ObjectId.isValid(jobID)) {
+        return [];
+      }
+      filter.jobID = new mongoose.Types.ObjectId(jobID);
+    }
 
-    const selectedFields = "jobID status isVerify createdAt personal.fullName personal.email personal.phone personal.cvLink experiences projects";
-    const candidates = await Candidate.find({ addedBy: objectId })
+    const selectedFields = "jobID status isVerify createdAt updatedAt personal.fullName personal.email personal.phone personal.cvLink experiences projects rlRecommendation";
+    const candidates = await Candidate.find(filter)
       .select(selectedFields)
       .populate('jobID', 'title')
+      .sort({ createdAt: -1 })
       .lean();
 
     return candidates
@@ -60,10 +75,66 @@ export class CandidateRepository implements ICandidateReadRepo, ICandidateWriteR
       .filter((entity) => entity !== null);
   }
 
-  public async getCanidateByJob(jobID: string): Promise<ICanidateWithScore[]> {
+  public async getCandidatesForBatchScreening(
+    userID: string,
+    filterInput: IBatchScreeningFilter
+  ): Promise<CandidateEntity[]> {
+    if (!mongoose.Types.ObjectId.isValid(userID)) {
+      return [];
+    }
+
+    const filter: Record<string, unknown> = {
+      addedBy: new mongoose.Types.ObjectId(userID),
+    };
+
+    if (filterInput.jobId) {
+      if (!mongoose.Types.ObjectId.isValid(filterInput.jobId)) {
+        return [];
+      }
+      filter.jobID = new mongoose.Types.ObjectId(filterInput.jobId);
+    }
+
+    if (filterInput.candidateIds && filterInput.candidateIds.length > 0) {
+      const validIds = filterInput.candidateIds
+        .filter((id) => mongoose.Types.ObjectId.isValid(id))
+        .map((id) => new mongoose.Types.ObjectId(id));
+      if (validIds.length === 0) return [];
+      filter._id = { $in: validIds };
+    } else if (filterInput.onlyUnscored) {
+      filter.$or = [
+        { rlRecommendation: null },
+        { 'rlRecommendation.actionLabel': { $exists: false } },
+      ];
+    }
+
+    const docs = await Candidate.find(filter).lean();
+    return docs
+      .map((doc) => this.mapToEntity(doc))
+      .filter((entity): entity is CandidateEntity => entity !== null);
+  }
+
+  public async getJobScreeningContextDocs(jobID: string): Promise<IJobCandidateContextDoc[]> {
+    if (!mongoose.Types.ObjectId.isValid(jobID)) return [];
+    return await Candidate.find({ jobID: new mongoose.Types.ObjectId(jobID) })
+      .select('status rlRecommendation')
+      .lean<IJobCandidateContextDoc[]>();
+  }
+
+  public async getCanidateByJob(jobID: string, userID?: string): Promise<ICanidateWithScore[]> {
+    if (!mongoose.Types.ObjectId.isValid(jobID)) {
+      return [];
+    }
+
+    const matchStage: Record<string, unknown> = {
+      jobID: new mongoose.Types.ObjectId(jobID),
+    };
+    if (userID && mongoose.Types.ObjectId.isValid(userID)) {
+      matchStage.addedBy = new mongoose.Types.ObjectId(userID);
+    }
+
     const candidates = await Candidate.aggregate([
       {
-        $match: { jobID: new mongoose.Types.ObjectId(jobID) }
+        $match: matchStage
       },
       {
         $lookup: {
@@ -83,20 +154,28 @@ export class CandidateRepository implements ICandidateReadRepo, ICandidateWriteR
         $project: {
           _id: 1,
           personal: 1,
+          status: 1,
+          rlRecommendation: 1,
+          createdAt: 1,
+          updatedAt: { $ifNull: ['$updatedAt', '$createdAt'] },
           matchingScore: '$aiAnalyze.matchingScore',
         }
       },
       {
-        $sort: { matchingScore: -1 }
+        $sort: { matchingScore: -1, createdAt: -1 }
       }
     ]);
 
     const listCandidate: ICanidateWithScore[] =
       candidates.filter((c) => c !== null)
         .map(c => ({
-          id: c._id,
+          id: c._id?.toString?.() ?? String(c._id),
           personal: c.personal,
-          matchingScore: c.matchingScore ? c.matchingScore : null
+          status: c.status,
+          rlRecommendation: c.rlRecommendation ?? null,
+          createdAt: c.createdAt,
+          updatedAt: c.updatedAt,
+          matchingScore: c.matchingScore ?? null
         }))
 
     return listCandidate;
@@ -139,12 +218,75 @@ export class CandidateRepository implements ICandidateReadRepo, ICandidateWriteR
     const { id, ...data } = candidate.getDetailProfile();
     const updatedCandidate = await Candidate.findByIdAndUpdate(
       id,
-      { $set: data },
+      { $set: { ...data, updatedAt: new Date() } },
       {
         new: true,
-        runValidators: true
+        runValidators: true,
+        overwriteImmutable: true,
       });
     return this.mapToEntity(updatedCandidate);
+  }
+
+  public async updateRlRecommendation(
+    candidateID: string,
+    rlRecommendation: IRlRecommendation
+  ): Promise<void> {
+    if (!mongoose.Types.ObjectId.isValid(candidateID)) return;
+    await Candidate.updateOne(
+      { _id: new mongoose.Types.ObjectId(candidateID) },
+      { $set: { rlRecommendation } },
+      { timestamps: false }
+    );
+  }
+
+  public async recordRlFeedback(
+    candidateID: string,
+    userID: string,
+    feedback: IRlHumanFeedback,
+    applyStatus: boolean = false
+  ): Promise<boolean> {
+    if (
+      !mongoose.Types.ObjectId.isValid(candidateID) ||
+      !mongoose.Types.ObjectId.isValid(userID)
+    ) {
+      return false;
+    }
+
+    const filter = {
+      _id: new mongoose.Types.ObjectId(candidateID),
+      addedBy: new mongoose.Types.ObjectId(userID),
+    };
+    const doc = await Candidate.findOne(filter)
+      .select('status rlRecommendation')
+      .lean<{ status?: string; rlRecommendation?: Record<string, unknown> | null }>();
+
+    if (!doc) return false;
+
+    const updateFields: Record<string, unknown> = doc.rlRecommendation
+      ? { 'rlRecommendation.humanFeedback': feedback }
+      : {
+          rlRecommendation: {
+            action: feedback.humanAction,
+            actionLabel: feedback.humanActionLabel,
+            score: 0,
+            qValues: { reject: 0, accept: 0, hold: 0 },
+            stateVector: [],
+            reasoning: 'Phản hồi trực tiếp từ chuyên viên HR',
+            humanFeedback: feedback,
+            evaluatedAt: new Date(),
+          },
+        };
+
+    if (
+      applyStatus &&
+      feedback.humanAction === 1 &&
+      doc.status === 'applied'
+    ) {
+      updateFields.status = 'screening';
+    }
+
+    await Candidate.updateOne(filter, { $set: updateFields });
+    return true;
   }
 
   public async countForStatistics(userId: string, startDate?: Date, endDate?: Date, status?: string): Promise<number> {

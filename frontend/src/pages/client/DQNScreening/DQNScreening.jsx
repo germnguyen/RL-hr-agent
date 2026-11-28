@@ -110,8 +110,42 @@ export default function DQNScreening() {
     }
   };
 
-  // Gửi phản hồi RLHF từ chuyên viên HR
+  // Gửi phản hồi RLHF từ chuyên viên HR (Optimistic UI + Rollback)
   const handleFeedback = async (candidate, targetAction, isAgree) => {
+    const actionNames = ["REJECT", "ACCEPT", "HOLD"];
+    const newActionLabel = actionNames[targetAction] || candidate.actionLabel;
+    const prevFeedbacks = feedbacks;
+    const prevSimulationData = simulationData;
+
+    // Optimistic update tức thời trên UI
+    setFeedbacks((prev) => ({
+      ...prev,
+      [candidate.candidateId]: {
+        isAgree,
+        humanAction: targetAction,
+        actionLabel: newActionLabel,
+        pending: true,
+      },
+    }));
+
+    if (simulationData?.decisions) {
+      setSimulationData({
+        ...simulationData,
+        decisions: simulationData.decisions.map((d) =>
+          d.candidateId === candidate.candidateId
+            ? {
+                ...d,
+                actionLabel: newActionLabel,
+                action: targetAction,
+                reasoning: isAgree
+                  ? `[HR Xác nhận] ${d.reasoning}`
+                  : `[HR Ghi đè] Đã chuyển sang ${newActionLabel}`,
+              }
+            : d
+        ),
+      });
+    }
+
     try {
       const payload = {
         candidateId: candidate.candidateId,
@@ -123,9 +157,6 @@ export default function DQNScreening() {
 
       const res = await rlService.sendFeedback(payload);
       if (res && res.success) {
-        const actionNames = ["REJECT", "ACCEPT", "HOLD"];
-        const newActionLabel = actionNames[targetAction] || candidate.actionLabel;
-
         setFeedbacks((prev) => ({
           ...prev,
           [candidate.candidateId]: {
@@ -134,26 +165,23 @@ export default function DQNScreening() {
             actionLabel: newActionLabel,
             reward: res.reward,
             newQValues: res.newQValues,
+            pending: false,
           },
         }));
 
-        // Cập nhật Q-values và nhãn trực tiếp trên bảng
-        if (simulationData?.decisions) {
-          const updatedDecisions = simulationData.decisions.map((d) => {
-            if (d.candidateId === candidate.candidateId) {
-              return {
-                ...d,
-                qValues: res.newQValues || d.qValues,
-                actionLabel: newActionLabel,
-                action: targetAction,
-                reasoning: isAgree
-                  ? `[HR Xác nhận] ${d.reasoning}`
-                  : `[HR Ghi đè] Đã chuyển sang ${newActionLabel}`,
-              };
-            }
-            return d;
-          });
-          setSimulationData({ ...simulationData, decisions: updatedDecisions });
+        if (prevSimulationData?.decisions) {
+          setSimulationData((curr) =>
+            curr?.decisions
+              ? {
+                  ...curr,
+                  decisions: curr.decisions.map((d) =>
+                    d.candidateId === candidate.candidateId
+                      ? { ...d, qValues: res.newQValues || d.qValues }
+                      : d
+                  ),
+                }
+              : curr
+          );
         }
 
         toast.success(
@@ -161,9 +189,15 @@ export default function DQNScreening() {
             ? "Đã củng cố quyết định của AI (+2.0 Reward)!"
             : `Đã sửa quyết định sang ${newActionLabel}! AI vừa cập nhật Q-values.`
         );
+      } else {
+        setFeedbacks(prevFeedbacks);
+        setSimulationData(prevSimulationData);
+        toast.error(res?.message || "Không thể cập nhật phản hồi RLHF!");
       }
     } catch (err) {
-      toast.error(err?.message || "Lỗi khi gửi phản hồi RLHF!");
+      setFeedbacks(prevFeedbacks);
+      setSimulationData(prevSimulationData);
+      toast.error(err?.message || "Lỗi khi gửi phản hồi RLHF, đã khôi phục!");
     }
   };
 

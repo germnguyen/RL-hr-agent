@@ -6,6 +6,7 @@ export class JobEntity {
   private title: string;
   private description: string;
   private requirements: string[];
+  private interviewQuota: number;
   private status: boolean;
   private deleted: boolean;
   private createdAt?: Date;
@@ -17,6 +18,9 @@ export class JobEntity {
     this.title = props.title ? props.title.trim() : '';
     this.description = props.description ? props.description.trim() : '';
     this.requirements = Array.isArray(props.requirements) ? props.requirements : [];
+    this.interviewQuota = typeof props.interviewQuota === 'number' && props.interviewQuota >= 1
+      ? props.interviewQuota
+      : 5;
     this.status = props.status ?? false;
     this.deleted = props.deleted;
     this.createdAt = props.createdAt;
@@ -82,6 +86,7 @@ export class JobEntity {
       userID: this.userID,
       description: this.description,
       requirements: [...this.requirements],
+      interviewQuota: this.interviewQuota,
       deleted: this.deleted,
       createdAt: this.createdAt,
     };
@@ -93,6 +98,7 @@ export class JobEntity {
       title: this.title,
       status: this.status,
       requirements: this.requirements,
+      interviewQuota: this.interviewQuota,
       createdAt: this.createdAt
     }
   }
@@ -105,5 +111,6 @@ export class JobEntity {
   public getCreatedAt(): Date | undefined { return this.createdAt; }
   public getUpdatedAt(): Date | undefined { return this.updatedAt; }
 
+  public getInterviewQuota(): number { return this.interviewQuota; }
   public getRequirements(): string[] { return [...this.requirements]; }
 }

@@ -2,8 +2,8 @@ import API from "./index";
 
 const candidateService = {
 
-  getAll: async () => {
-    const res = await API.get("/candidates");
+  getAll: async (params = {}) => {
+    const res = await API.get("/candidates", { params });
     return res;
   },
 

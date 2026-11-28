@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -7,37 +7,86 @@ import {
   Users,
   Loader2,
   ExternalLink,
+  Bot,
+  ArrowUpDown,
 } from "lucide-react";
+import { toast } from "react-toastify";
 import jobService from "../../../services/client/jobService";
+import rlService from "../../../services/client/rlService";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  getDqnSummaryCounts,
+  matchesDqnAction,
+  sortCandidatesList,
+  getDqnBadgeStyle,
+} from "@/lib/dqnScreeningUtils";
 
 const JobCandidates = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [candidates, setCandidates] = useState([]);
+  const [jobTitle, setJobTitle] = useState("");
   const [loading, setLoading] = useState(true);
+  const [evaluating, setEvaluating] = useState(false);
+  const [dqnFilter, setDqnFilter] = useState("all");
+  const [sortBy, setSortBy] = useState("dqn_priority");
+
+  const fetchCandidates = useCallback(async ({ silent = false } = {}) => {
+    try {
+      if (!silent) setLoading(true);
+      const [candRes, jobRes] = await Promise.all([
+        jobService.getCandidatesByJob(id, { sortBy: "dqn_priority" }),
+        jobService.getJobById(id).catch(() => null),
+      ]);
+      if (jobRes?.job?.title) {
+        setJobTitle(jobRes.job.title);
+      }
+      if (candRes.candidates) {
+        setCandidates(candRes.candidates);
+      } else if (candRes.success && candRes.data?.candidates) {
+        setCandidates(candRes.data.candidates);
+      } else {
+        setCandidates(candRes.data || []);
+      }
+    } catch (error) {
+      console.error("Lỗi tải danh sách ứng viên:", error);
+      if (!silent) {
+        toast.error(error?.response?.data?.message || "Không thể tải danh sách ứng viên!");
+      }
+    } finally {
+      if (!silent) setLoading(false);
+    }
+  }, [id]);
 
   useEffect(() => {
-    const fetchCandidates = async () => {
-      try {
-        setLoading(true);
-        const res = await jobService.getCandidatesByJob(id);
-        if (res.candidates) {
-          setCandidates(res.candidates);
-        } else if (res.success && res.data?.candidates) {
-          setCandidates(res.data.candidates);
-        } else {
-          setCandidates(res.data || []);
-        }
-      } catch (error) {
-        console.error("Lỗi tải danh sách ứng viên:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+    setCandidates([]);
+    setJobTitle("");
+    setDqnFilter("all");
     if (id) fetchCandidates();
-  }, [id]);
+  }, [id, fetchCandidates]);
+
+  const handleEvaluateJobDqn = async () => {
+    try {
+      setEvaluating(true);
+      const res = await rlService.evaluateCandidates({ jobId: id, force: true });
+      toast.success(res?.message || "Đã chạy DQN sàng lọc cho Job này!");
+      await fetchCandidates({ silent: true });
+    } catch (error) {
+      console.error("Lỗi chạy DQN cho job:", error);
+      toast.error(error?.response?.data?.message || "Không thể chạy DQN cho Job này!");
+    } finally {
+      setEvaluating(false);
+    }
+  };
+
+  const dqnCounts = useMemo(() => getDqnSummaryCounts(candidates), [candidates]);
+
+  const visibleCandidates = useMemo(() => {
+    const matched = candidates.filter((cand) => matchesDqnAction(cand, dqnFilter));
+    return sortCandidatesList(matched, sortBy);
+  }, [candidates, dqnFilter, sortBy]);
 
   const getScoreTheme = (score) => {
     if (score == null) {
@@ -67,20 +116,85 @@ const JobCandidates = () => {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 min-h-screen">
       {/* Header */}
-      <div className="mb-8">
+      <div className="mb-6 space-y-4">
         <button
           onClick={() => navigate("/jobs")}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-subtle hover:text-ink transition-colors mb-4 cursor-pointer group"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-subtle hover:text-ink transition-colors cursor-pointer group"
         >
           <ArrowLeft className="size-4 group-hover:-translate-x-1 transition-transform" />
           Quay lại danh sách công việc
         </button>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
-          Danh sách ứng viên
-        </h1>
-        <p className="text-sm sm:text-base text-subtle mt-1">
-          Ứng viên đã nộp hồ sơ cho vị trí tuyển dụng này
-        </p>
+
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+              {jobTitle ? `Ứng viên: ${jobTitle}` : "Danh sách ứng viên"}
+            </h1>
+            <p className="text-sm sm:text-base text-subtle mt-1">
+              Sắp xếp ưu tiên theo gợi ý DQN Agent (ACCEPT → HOLD → REJECT) cho vị trí này
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() =>
+                setSortBy((prev) => (prev === "dqn_priority" ? "newest" : "dqn_priority"))
+              }
+              className="rounded-xl text-xs font-semibold gap-1.5"
+            >
+              <ArrowUpDown className="size-3.5" />
+              <span>
+                {sortBy === "dqn_priority" ? "Ưu tiên: ACCEPT → HOLD → REJECT" : "Mới nhất"}
+              </span>
+            </Button>
+            <Button
+              size="sm"
+              disabled={evaluating}
+              onClick={handleEvaluateJobDqn}
+              className="rounded-xl text-xs font-semibold bg-brand hover:bg-brand-dark text-white gap-1.5"
+            >
+              {evaluating ? (
+                <Loader2 className="size-3.5 animate-spin" />
+              ) : (
+                <Bot className="size-3.5" />
+              )}
+              <span>{evaluating ? "Đang chấm..." : "Chấm DQN Job này"}</span>
+            </Button>
+          </div>
+        </div>
+
+        {/* Filter Chips */}
+        {!loading && candidates.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            {[
+              { key: "all", label: "Tất cả", count: dqnCounts.all },
+              { key: "ACCEPT", label: "ACCEPT", count: dqnCounts.ACCEPT },
+              { key: "HOLD", label: "HOLD", count: dqnCounts.HOLD },
+              { key: "REJECT", label: "REJECT", count: dqnCounts.REJECT },
+              { key: "UNSCORED", label: "Chưa chấm", count: dqnCounts.UNSCORED },
+            ].map((chip) => {
+              const active = dqnFilter === chip.key;
+              return (
+                <button
+                  key={chip.key}
+                  type="button"
+                  onClick={() => setDqnFilter(chip.key)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? "bg-brand text-white border-brand"
+                      : "bg-white text-slate-700 border-border hover:bg-slate-50"
+                  }`}
+                >
+                  <span>{chip.label}</span>
+                  <span className={`text-[11px] px-1.5 rounded-full ${active ? "bg-white/20" : "bg-slate-100"}`}>
+                    {chip.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Main Content */}
@@ -92,11 +206,12 @@ const JobCandidates = () => {
               Đang tải thông tin ứng viên...
             </span>
           </div>
-        ) : candidates.length > 0 ? (
+        ) : visibleCandidates.length > 0 ? (
           <div className="flex flex-col gap-4">
-            {candidates.map((cand) => {
+            {visibleCandidates.map((cand) => {
               const score = cand.matchingScore;
               const scoreTheme = getScoreTheme(score);
+              const rec = cand.rlRecommendation;
               const fullName = cand.personal?.fullName || "Chưa cập nhật tên";
               const initials = fullName
                 .split(" ")
@@ -150,8 +265,21 @@ const JobCandidates = () => {
                     </div>
                   </div>
 
-                  {/* Middle / Right: Match Score + Actions */}
+                  {/* Middle / Right: DQN + Match Score + Actions */}
                   <div className="flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-4 pt-3 lg:pt-0 border-t lg:border-t-0 border-border">
+                    {/* DQN Recommendation Badge */}
+                    <Badge
+                      variant="outline"
+                      title={rec?.reasoning || ""}
+                      className={`rounded-xl px-3 py-1.5 text-xs font-bold border ${getDqnBadgeStyle(
+                        rec?.actionLabel
+                      )}`}
+                    >
+                      {rec?.actionLabel
+                        ? `DQN: ${rec.actionLabel} • ${rec.score ?? 0}đ`
+                        : "Chưa chấm DQN"}
+                    </Badge>
+
                     {/* Score Badge */}
                     <div
                       className={`flex flex-col items-center justify-center px-4 py-2 rounded-xl border min-w-[80px] shrink-0 text-center ${scoreTheme.bg}`}
@@ -220,6 +348,27 @@ const JobCandidates = () => {
                 </div>
               );
             })}
+          </div>
+        ) : candidates.length > 0 ? (
+          <div className="flex flex-col items-center justify-center p-12 text-center bg-card rounded-2xl border border-dashed border-border gap-3">
+            <div className="size-14 rounded-2xl bg-surface-2 text-hint flex items-center justify-center">
+              <Users className="size-7" />
+            </div>
+            <h3 className="text-lg font-bold text-ink">
+              Không có ứng viên nào khớp bộ lọc DQN
+            </h3>
+            <p className="text-sm text-subtle max-w-md">
+              Không có ứng viên nào thuộc nhóm &quot;{dqnFilter === "UNSCORED" ? "Chưa chấm" : dqnFilter}&quot; cho vị trí này.
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setDqnFilter("all")}
+              className="rounded-xl text-xs font-semibold"
+            >
+              Xem tất cả ứng viên
+            </Button>
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center p-12 text-center bg-card rounded-2xl border border-dashed border-border">

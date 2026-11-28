@@ -6,6 +6,7 @@ const jobSchema = new mongoose.Schema(
     userID: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     description: { type: String, default: '' },
     requirements: { type: [String], default: [] },
+    interviewQuota: { type: Number, default: 5, min: 1 },
     status: { type: Boolean, default: false },
     deleted: { type: Boolean, default: false },
   },

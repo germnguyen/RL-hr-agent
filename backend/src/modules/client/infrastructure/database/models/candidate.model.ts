@@ -45,6 +45,34 @@ const projectSchema = new mongoose.Schema(
   { _id: false },
 );
 
+const rlRecommendationSchema = new mongoose.Schema(
+  {
+    action: { type: Number },
+    actionLabel: { type: String, enum: ['REJECT', 'ACCEPT', 'HOLD'] },
+    score: { type: Number, min: 0, max: 100 },
+    qValues: {
+      reject: { type: Number },
+      accept: { type: Number },
+      hold: { type: Number },
+    },
+    stateVector: [{ type: Number }],
+    quotaContext: {
+      budgetK: { type: Number },
+      kRemain: { type: Number },
+      totalCandidates: { type: Number },
+    },
+    reasoning: { type: String, trim: true },
+    humanFeedback: {
+      isAgree: { type: Boolean },
+      humanAction: { type: Number },
+      humanActionLabel: { type: String },
+      updatedAt: { type: Date },
+    },
+    evaluatedAt: { type: Date, default: Date.now },
+  },
+  { _id: false },
+);
+
 const candidateSchema = new mongoose.Schema(
   {
     jobID: { type: mongoose.Schema.Types.ObjectId, ref: 'Job' },
@@ -69,6 +97,7 @@ const candidateSchema = new mongoose.Schema(
     educations: [educationSchema],
     experiences: [experienceSchema],
     projects: [projectSchema],
+    rlRecommendation: { type: rlRecommendationSchema, default: null },
   },
   { timestamps: true },
 );

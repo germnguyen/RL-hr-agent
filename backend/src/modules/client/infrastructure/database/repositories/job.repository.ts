@@ -13,6 +13,7 @@ export class JobRepository implements IJobReadRepo, IJobWriteRepo {
       userID: d.userID?.toString() || '',
       description: d.description,
       requirements: d.requirements,
+      interviewQuota: d.interviewQuota,
       status: d.status,
       deleted: d.deleted,
       createdAt: d.createdAt,

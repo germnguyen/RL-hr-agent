@@ -3,10 +3,16 @@ import type { IJobReadRepo } from '../../../application/ports/repositories/job.i
 import type { IUploadService } from '../../../application/ports/services/upload.service';
 import type { IAIService } from '../../../application/ports/services/ai.service';
 import { CandidateEntity } from '../../../domain/candidate/candidate.entity';
-import type { ICandidateDetailProfile, ICandidateProps } from '../../../domain/candidate';
+import type {
+  ICandidateDetailProfile,
+  ICandidateProps,
+  IRlRecommendation,
+} from '../../../domain/candidate';
+import { DqnScreeningService } from '../../../infrastructure/rl/services/dqnScreening.service';
 
 export interface IOutputDTO {
-  candidate: ICandidateDetailProfile
+  candidate: ICandidateDetailProfile;
+  rlRecommendation?: IRlRecommendation | null;
 }
 
 export class UploadCVUseCase {
@@ -15,6 +21,7 @@ export class UploadCVUseCase {
     private readonly jobRepo: IJobReadRepo,
     private readonly uploadSvc: IUploadService,
     private readonly geminiSvc: IAIService,
+    private readonly dqnScreeningSvc: DqnScreeningService = new DqnScreeningService(),
   ) { }
 
   async execute(
@@ -33,20 +40,32 @@ export class UploadCVUseCase {
       filesToUpload.push(avatarFile);
     }
 
-    const fileUrls = await this.uploadSvc.uploadCloud(filesToUpload);
+    const shouldExtractWithAI =
+      cvFile.mimetype === 'application/pdf' || cvFile.mimetype.startsWith('image/');
+
+    if (shouldExtractWithAI) {
+      console.log('Đang upload Cloudinary song song với Gemini OCR...');
+    }
+
+    const [fileUrls, aiExtracted] = await Promise.all([
+      this.uploadSvc.uploadCloud(filesToUpload),
+      shouldExtractWithAI
+        ? this.geminiSvc.extractCV(cvFile.buffer, cvFile.mimetype)
+        : Promise.resolve({}),
+    ]);
+
     if (!fileUrls || fileUrls.length === 0) throw new Error('Upload CV thất bại');
 
     const cvLink = fileUrls[0];
     const avatarLink = avatarFile && fileUrls[1] ? fileUrls[1] : undefined;
 
-    let extractedData: any = {};
+    const extractedData: any = aiExtracted;
 
-    if (cvFile.mimetype === 'application/pdf' || cvFile.mimetype.startsWith('image/')) {
-      console.log('Đang ném file cho Gemini làm OCR...');
-      extractedData = await this.geminiSvc.extractCV(cvFile.buffer, cvFile.mimetype);
+    if (!extractedData) {
+      throw new Error('Không thể trích xuất dữ liệu từ CV bằng AI. Vui lòng kiểm tra cấu hình GEMINI_API_KEY hoặc thử lại sau.');
     }
 
-    const personalData = extractedData.personal as Record<string, any>;
+    const personalData = extractedData.personal as Record<string, any> | undefined;
     const email = personalData?.email;
 
     if (!email) {
@@ -58,6 +77,9 @@ export class UploadCVUseCase {
 
     if (candidate) {
       candidate.update(extractedData, cvLink, avatarLink);
+      candidate.setJobID(jobID);
+      candidate.setAddedBy(userID);
+      candidate.refreshCreatedAt();
       newCandidate = await this.candidateRepo.update(candidate);
     } else {
       const candidateProps: ICandidateProps = {
@@ -76,8 +98,21 @@ export class UploadCVUseCase {
 
     if (!newCandidate) throw new Error('Lưu hồ sơ ứng viên thất bại!');
 
+    let rlRecommendation: IRlRecommendation | null = null;
+    try {
+      rlRecommendation = await this.dqnScreeningSvc.evaluateCandidateForJob(newCandidate, job);
+      newCandidate.setRlRecommendation(rlRecommendation);
+      const updatedWithRl = await this.candidateRepo.update(newCandidate);
+      if (updatedWithRl) {
+        newCandidate = updatedWithRl;
+      }
+    } catch (rlError) {
+      console.error('Lỗi khi chạy DQN Agent gợi ý tuyển dụng:', rlError);
+    }
+
     return {
-      candidate: newCandidate.getDetailProfile()
+      candidate: newCandidate.getDetailProfile(),
+      rlRecommendation,
     };
   }
 }

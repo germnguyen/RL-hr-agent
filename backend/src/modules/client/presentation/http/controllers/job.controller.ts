@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import mongoose from 'mongoose';
 import { CreateJobUseCase } from '../../../application/use-cases/job/create-job.use-case';
 import { UpdateJobUseCase } from '../../../application/use-cases/job/update-job.use-case';
 import { GetAllJobUseCase } from '../../../application/use-cases/job/get-all-job.use-case';
@@ -6,6 +7,7 @@ import { DeleteJobUseCase } from '../../../application/use-cases/job/delete-job.
 import { GetJobByIdUseCase } from '../../../application/use-cases/job/get-job-by-id.use-case';
 import { GetCanidateByJobUseCase } from '../../../application/use-cases/candidate/get-candidate-by-job.use-case';
 import { ICreateJobInputDto, IUpdateJobInputDto } from '../../../application/dtos/job/create.dto';
+import { parseCandidateScreeningQuery } from '../../../application/dtos/candidate/screening-query.dto';
 
 import { JobRepository } from '../../../infrastructure/database/repositories/job.repository';
 import { CandidateRepository } from '../../../infrastructure/database/repositories/candidate.repository';
@@ -72,14 +74,33 @@ export const getAllJob = async (req: Request, res: Response): Promise<void> => {
 // [GET] /job/:id/candidates 
 export const getCandidateByJob = async (req: Request, res: Response): Promise<void> => {
   try {
-    const jobID = req.params.id?.toString() || "";
+    const userID = res.locals.user?.id?.toString() || '';
+    const jobID = req.params.id?.toString() || '';
 
-    if (!jobID) {
+    if (!jobID || !mongoose.Types.ObjectId.isValid(jobID)) {
       res.status(400).json({ success: false, message: 'ID công việc không hợp lệ!' });
       return;
     }
 
-    const candidates = await getCandidateByJobUseCase.execute(jobID);
+    const job = await jobRepository.getById(jobID);
+    if (!job) {
+      res.status(404).json({ success: false, message: 'Không tìm thấy công việc!' });
+      return;
+    }
+
+    if (!job.isOwner(userID)) {
+      res.status(403).json({ success: false, message: 'Bạn không có quyền truy cập công việc này!' });
+      return;
+    }
+
+    const screeningQuery = parseCandidateScreeningQuery(
+      req.query as Record<string, unknown>
+    );
+    const candidates = await getCandidateByJobUseCase.execute(jobID, {
+      userID,
+      dqnAction: screeningQuery.dqnAction,
+      sortBy: screeningQuery.sortBy,
+    });
 
     res.status(200).json({
       success: true,

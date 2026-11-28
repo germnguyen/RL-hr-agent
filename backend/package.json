@@ -8,8 +8,9 @@
     "test:ppo": "tsx src/modules/client/infrastructure/rl/envs/ppo/test_ppo_env.ts",
     "test:ppo:core": "tsx src/modules/client/infrastructure/rl/core/test_ppo_core.ts",
     "test:ppo:api": "tsx src/modules/client/infrastructure/rl/tests/test_ppo_api.ts",
+    "test:screening": "tsx --test src/modules/client/application/use-cases/candidate/candidate-screening-sort.test.ts",
     "train:ppo": "tsx src/modules/client/infrastructure/rl/scripts/train_ppo_baseline.ts",
-    "test:all": "tsx src/modules/client/infrastructure/rl/envs/dqn/test_dqn_env.ts && tsx src/modules/client/infrastructure/rl/envs/ppo/test_ppo_env.ts",
+    "test:all": "tsx src/modules/client/infrastructure/rl/envs/dqn/test_dqn_env.ts && tsx src/modules/client/infrastructure/rl/envs/ppo/test_ppo_env.ts && tsx --test src/modules/client/application/use-cases/candidate/candidate-screening-sort.test.ts",
     "dev": "nodemon --watch src --ext ts,js,json --exec tsx src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js"

@@ -6,6 +6,7 @@ import type {
   ICandidateSummaryProfile,
   ICandidateDetailProfile,
   ICandidateProps,
+  IRlRecommendation,
 } from './candidate.types';
 import { CandidateStatus, VerificationStatus } from './candidate.types';
 
@@ -23,6 +24,7 @@ export class CandidateEntity {
   private educations: IEducation[];
   private experiences: IExperience[];
   private projects: IProject[];
+  private rlRecommendation?: IRlRecommendation | null;
   private createdAt: Date | undefined;
   private updatedAt: Date | undefined;
 
@@ -40,6 +42,7 @@ export class CandidateEntity {
     educations = [],
     experiences = [],
     projects = [],
+    rlRecommendation = null,
     createdAt,
     updatedAt,
   }: ICandidateProps) {
@@ -86,6 +89,7 @@ export class CandidateEntity {
       projectLink: proj.projectLink ?? '',
     }));
 
+    this.rlRecommendation = rlRecommendation ?? null;
     this.createdAt = createdAt;
     this.updatedAt = updatedAt;
   }
@@ -112,7 +116,9 @@ export class CandidateEntity {
       duration: this.calculateTotalDuration(),
       status: this.status,
       verificationStatus: this.verificationStatus,
+      rlRecommendation: this.rlRecommendation ?? null,
       appliedAt: this.createdAt,
+      updatedAt: this.updatedAt,
     };
   }
 
@@ -173,12 +179,14 @@ export class CandidateEntity {
       status: this.status,
       verificationStatus: this.verificationStatus,
       objective: this.objective,
+      fullTextContent: this.fullTextContent,
       personal: this.personal,
       educations: this.educations,
       experiences: this.experiences,
       projects: this.projects,
       allSkills: this.getAllTechStacks(),
       duration: this.calculateTotalDuration(),
+      rlRecommendation: this.rlRecommendation ?? null,
       createdAt: this.createdAt,
       updatedAt: this.updatedAt,
     };
@@ -266,6 +274,11 @@ export class CandidateEntity {
     this.updatedAt = new Date();
   }
 
+  public refreshCreatedAt(now: Date = new Date()): void {
+    this.createdAt = now;
+    this.updatedAt = now;
+  }
+
   public getId(): string | null | undefined { return this.id }
   public setId(value: string | null): void { this.id = value; }
 
@@ -304,6 +317,12 @@ export class CandidateEntity {
 
   public getProjects(): IProject[] { return this.projects; }
   public setProjects(value: IProject[]): void { this.projects = value; }
+
+  public getRlRecommendation(): IRlRecommendation | null | undefined { return this.rlRecommendation; }
+  public setRlRecommendation(value: IRlRecommendation | null): void {
+    this.rlRecommendation = value;
+    this.updatedAt = new Date();
+  }
 
   public getCreatedAt(): Date | undefined { return this.createdAt; }
   public setCreatedAt(value: Date | undefined): void { this.createdAt = value; }

@@ -1,7 +1,9 @@
 import { Request, Response } from 'express';
+import mongoose from 'mongoose';
 import { GetCandidatesUseCase } from '../../../application/use-cases/candidate/get-candidate.use-case';
 import { GetCandidateDetailUseCase } from '../../../application/use-cases/candidate/get-candidate-detail.use-case';
 import { UpdateStatusUseCase } from '../../../application/use-cases/candidate/update-status.use-case';
+import { parseCandidateScreeningQuery } from '../../../application/dtos/candidate/screening-query.dto';
 
 import { CandidateRepository } from '../../../infrastructure/database/repositories/candidate.repository';
 import { CandidateStatus } from '../../../domain/candidate';
@@ -12,9 +14,17 @@ const candidateRepository = new CandidateRepository();
 export const getCandidates = async (req: Request, res: Response): Promise<void> => {
   try {
     const userID: string = res.locals.user.id.toString() || "";
+    const screeningQuery = parseCandidateScreeningQuery(
+      req.query as Record<string, unknown>
+    );
+
+    if (screeningQuery.jobId && !mongoose.Types.ObjectId.isValid(screeningQuery.jobId)) {
+      res.status(400).json({ success: false, message: 'jobId không hợp lệ!' });
+      return;
+    }
 
     const getCandidatesUseCase = new GetCandidatesUseCase(candidateRepository);
-    const candidates = await getCandidatesUseCase.execute(userID);
+    const candidates = await getCandidatesUseCase.execute(userID, screeningQuery);
 
     if (!candidates || candidates.length === 0) {
       res.status(200).json({ success: true, message: 'Vui lòng thêm ứng viên!', candidates: [] });

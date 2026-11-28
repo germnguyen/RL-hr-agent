@@ -17,6 +17,10 @@ const rlService = {
     return await API.post("/rl/feedback", payload);
   },
 
+  evaluateCandidates: async (payload = { force: true }) => {
+    return await API.post("/rl/evaluate-candidates", payload);
+  },
+
   getPpoDatasets: async () => {
     return await API.get("/rl/ppo/datasets");
   },
